@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+<p align="center"><b>🇹🇷 Türkçe</b> · <a href="README.en.md">🇬🇧 English</a></p>
+
 <h3 align="center">Konuyu yaz, bitmiş Reels'i al.</h3>
 
 <p align="center">
@@ -16,7 +18,8 @@
   <a href="https://github.com/PikYazilim-Efe/reels-machine/releases/latest"><img alt="Sürüm" src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.3.0-FF5A1F?style=flat-square"></a>
   <a href="LICENSE"><img alt="Lisans" src="https://img.shields.io/badge/lisans-MIT-111111?style=flat-square"></a>
   <img alt="Claude Skill" src="https://img.shields.io/badge/Claude-Skill%20%26%20Plugin-111111?style=flat-square">
-  <img alt="Türkçe" src="https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e-FFD43B?style=flat-square">
+  <a href="README.md"><img alt="Türkçe" src="https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e-FFD43B?style=flat-square"></a>
+  <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/language-English-4A90E2?style=flat-square"></a>
   <img alt="Telifsiz müzik" src="https://img.shields.io/badge/m%C3%BCzik-telifsiz-F8AE8F?style=flat-square">
 </p>
 
