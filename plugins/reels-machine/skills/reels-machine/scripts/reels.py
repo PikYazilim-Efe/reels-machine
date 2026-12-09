@@ -577,6 +577,8 @@ def secenekler(a):
         print(f"\n{baslik}: ayar.json → \"{anahtar}\" ({len(d)})")
         for k, v in d.items():
             print(f"  {k:14} {v}")
+    print('\nSinematik katman: ayar.json → "sinematik" (varsayılan true; false = düz görünüm)')
+    print("  İçerik ekranı doldurur, yavaş kamera, zeminde dolaşan ışık, stile özel geçiş, gren + vinyet.")
     if a.muzik_dinle:
         parcalar = []
         with tempfile.TemporaryDirectory() as tmp:
