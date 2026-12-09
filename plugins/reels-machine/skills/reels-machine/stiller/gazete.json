@@ -1,0 +1,57 @@
+{
+ "ad": "Gazete",
+ "ad_en": "Newspaper",
+ "takma": [
+  "gazete",
+  "news paper",
+  "editorial"
+ ],
+ "aciklama": "Eski kâğıt dokusu, klasik serif manşetler, kırmızı vurgu. Hikâye, tarih ve haber anlatımı için.",
+ "uygun": "tarih, hikâye, belgesel, yerel haber, köklü esnaf",
+ "renk": {
+  "zemin": "#EFE6D2",
+  "zemin2": "#E2D5B8",
+  "metin": "#1B1A17",
+  "vurgu": "#B3261E",
+  "vurgu2": "#1B1A17",
+  "soluk": "#6E665A",
+  "kart": "#F7F0DF",
+  "kart_metin": "#1B1A17",
+  "golge": "#C9BA98",
+  "cizgi": "#1B1A17"
+ },
+ "font": {
+  "baslik": [
+   "playfairdisplay/PlayfairDisplay-VF.ttf",
+   900
+  ],
+  "govde": [
+   "playfairdisplay/PlayfairDisplay-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "montserrat/Montserrat-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "playfairdisplay/PlayfairDisplay-VF.ttf",
+   900
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "kagit",
+ "kart": "cerceve",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 60,
+  "renk": "#1B1A17",
+  "kontur": "#EFE6D2",
+  "kontur_kalinlik": 0,
+  "vurgu_modu": "alt",
+  "vurgu_renk": "#B3261E",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#8E8574"
+ },
+ "muzik": "gerilim"
+}

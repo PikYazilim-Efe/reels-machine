@@ -1,0 +1,57 @@
+{
+ "ad": "Sinema",
+ "ad_en": "Cinema",
+ "takma": [
+  "sinematik",
+  "cinematic",
+  "film"
+ ],
+ "aciklama": "Siyah zemin, film greni, dev ince-uzun başlıklar ve sarı vurgu. Dramatik geri sayımlar için.",
+ "uygun": "geri sayım, 'en …' listeleri, gizem, spor, dramatik hikâye",
+ "renk": {
+  "zemin": "#0A0A0A",
+  "zemin2": "#1C1A14",
+  "metin": "#F5F1E6",
+  "vurgu": "#FFC400",
+  "vurgu2": "#E63946",
+  "soluk": "#8C877A",
+  "kart": "#16150F",
+  "kart_metin": "#F5F1E6",
+  "golge": "#000000",
+  "cizgi": "#FFC400"
+ },
+ "font": {
+  "baslik": [
+   "bebasneue/BebasNeue-Regular.ttf",
+   null
+  ],
+  "govde": [
+   "montserrat/Montserrat-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "montserrat/Montserrat-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "bebasneue/BebasNeue-Regular.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "film",
+ "kart": "cerceve",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 60,
+  "renk": "#F5F1E6",
+  "kontur": "#000000",
+  "kontur_kalinlik": 8,
+  "vurgu_modu": "renk",
+  "vurgu_renk": "#FFC400",
+  "kutu_metin": "#0A0A0A",
+  "pasif": "#77736A"
+ },
+ "muzik": "gerilim"
+}

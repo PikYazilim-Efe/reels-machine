@@ -1,0 +1,58 @@
+{
+ "ad": "Haber",
+ "ad_en": "News",
+ "takma": [
+  "breaking news",
+  "son dakika",
+  "bülten",
+  "haber bülteni"
+ ],
+ "aciklama": "Lacivert zemin, kırmızı bantlar, sıkışık kalın başlıklar. Son dakika bülteni havası.",
+ "uygun": "gündem, duyuru, uyarı, kampanya, yerel haber, 'bunu duydun mu' videoları",
+ "renk": {
+  "zemin": "#0A1222",
+  "zemin2": "#1C2A4A",
+  "metin": "#FFFFFF",
+  "vurgu": "#E11D2E",
+  "vurgu2": "#FACC15",
+  "soluk": "#94A3B8",
+  "kart": "#101B33",
+  "kart_metin": "#FFFFFF",
+  "golge": "#000000",
+  "cizgi": "#24324F"
+ },
+ "font": {
+  "baslik": [
+   "anton/Anton-Regular.ttf",
+   null
+  ],
+  "govde": [
+   "manrope/Manrope-VF.ttf",
+   700
+  ],
+  "altyazi": [
+   "anton/Anton-Regular.ttf",
+   null
+  ],
+  "rakam": [
+   "anton/Anton-Regular.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "cizgili",
+ "kart": "bant",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 68,
+  "renk": "#FFFFFF",
+  "kontur": "#0A1222",
+  "kontur_kalinlik": 0,
+  "vurgu_modu": "kutu",
+  "vurgu_renk": "#E11D2E",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#8B97AD"
+ },
+ "muzik": "gerilim"
+}

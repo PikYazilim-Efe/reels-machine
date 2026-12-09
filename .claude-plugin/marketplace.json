@@ -1,0 +1,15 @@
+{
+  "name": "pik-yazilim",
+  "description": "Pik Yazılım'ın açık kaynak Claude eklentileri",
+  "owner": {
+    "name": "Pik Yazılım",
+    "url": "https://github.com/PikYazilim-Efe"
+  },
+  "plugins": [
+    {
+      "name": "reels-machine",
+      "source": "./plugins/reels-machine",
+      "description": "Konudan, kendi ElevenLabs hesabınla seslendirilmiş, altyazılı ve müzikli Türkçe Reels/TikTok/Shorts videosu üretir. 15 stil, 25 sahne türü."
+    }
+  ]
+}

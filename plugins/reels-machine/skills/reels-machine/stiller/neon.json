@@ -1,0 +1,56 @@
+{
+ "ad": "Neon",
+ "ad_en": "Neon",
+ "takma": [
+  "neon glow",
+  "glow"
+ ],
+ "aciklama": "Gece mavisi zemin, pembe ve camgöbeği parıltılı yazılar. Teknoloji ve gece havası.",
+ "uygun": "teknoloji, yapay zekâ, oyun, uygulama, gece mekânı",
+ "renk": {
+  "zemin": "#090915",
+  "zemin2": "#24104A",
+  "metin": "#FFFFFF",
+  "vurgu": "#FF2E88",
+  "vurgu2": "#22D3EE",
+  "soluk": "#7C80A8",
+  "kart": "#141430",
+  "kart_metin": "#FFFFFF",
+  "golge": "#000000",
+  "cizgi": "#3A3A6A"
+ },
+ "font": {
+  "baslik": [
+   "spacegrotesk/SpaceGrotesk-VF.ttf",
+   700
+  ],
+  "govde": [
+   "spacegrotesk/SpaceGrotesk-VF.ttf",
+   500
+  ],
+  "altyazi": [
+   "spacegrotesk/SpaceGrotesk-VF.ttf",
+   700
+  ],
+  "rakam": [
+   "spacegrotesk/SpaceGrotesk-VF.ttf",
+   700
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "isik",
+ "kart": "cam",
+ "parilti": true,
+ "giris": "pop",
+ "altyazi": {
+  "boyut": 64,
+  "renk": "#FFFFFF",
+  "kontur": "#05050C",
+  "kontur_kalinlik": 8,
+  "vurgu_modu": "renk",
+  "vurgu_renk": "#22D3EE",
+  "kutu_metin": "#05050C",
+  "pasif": "#6E7299"
+ },
+ "muzik": "enerjik"
+}

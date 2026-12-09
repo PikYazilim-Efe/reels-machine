@@ -1,0 +1,4 @@
+pillow>=10.0
+numpy>=1.24
+fonttools>=4.40        # eksik karakter (tofu) tespiti
+imageio-ffmpeg>=0.5    # sistemde ffmpeg yoksa hazır ffmpeg getirir (Homebrew gerekmez)

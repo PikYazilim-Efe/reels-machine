@@ -1,0 +1,55 @@
+{
+ "ad": "Pastel",
+ "ad_en": "Pastel",
+ "takma": [
+  "soft"
+ ],
+ "aciklama": "Yumuşak pembe-mavi geçişli zemin, yuvarlak beyaz kartlar, sıcak bir dil. Samimi ve şirin.",
+ "uygun": "kafe, pastane, butik, güzellik, çocuk, hobi",
+ "renk": {
+  "zemin": "#FFE4EE",
+  "zemin2": "#E2EEFF",
+  "metin": "#2B2540",
+  "vurgu": "#FF6F91",
+  "vurgu2": "#5B8CFF",
+  "soluk": "#8E86A8",
+  "kart": "#FFFFFF",
+  "kart_metin": "#2B2540",
+  "golge": "#E8C9DA",
+  "cizgi": "#2B2540"
+ },
+ "font": {
+  "baslik": [
+   "nunito/Nunito-VF.ttf",
+   900
+  ],
+  "govde": [
+   "nunito/Nunito-VF.ttf",
+   700
+  ],
+  "altyazi": [
+   "nunito/Nunito-VF.ttf",
+   900
+  ],
+  "rakam": [
+   "baloo2/Baloo2-VF.ttf",
+   800
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "gradyan",
+ "kart": "yumusak",
+ "parilti": false,
+ "giris": "pop",
+ "altyazi": {
+  "boyut": 66,
+  "renk": "#2B2540",
+  "kontur": "#FFFFFF",
+  "kontur_kalinlik": 8,
+  "vurgu_modu": "renk",
+  "vurgu_renk": "#FF6F91",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#A79FBE"
+ },
+ "muzik": "lofi"
+}

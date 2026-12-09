@@ -1,0 +1,60 @@
+{
+ "ad": "Kara tahta",
+ "ad_en": "Chalkboard",
+ "takma": [
+  "kara tahta",
+  "tahta",
+  "chalk",
+  "blackboard"
+ ],
+ "aciklama": "Yeşil tahta, tebeşir el yazısı, ahşap çerçeve. Ders anlatır gibi samimi.",
+ "uygun": "eğitim, kurs, öğretmen, dil öğrenme, bilgi videoları",
+ "renk": {
+  "zemin": "#213B30",
+  "zemin2": "#6B4A2B",
+  "metin": "#F4F1E8",
+  "vurgu": "#FFD966",
+  "vurgu2": "#8FD3FF",
+  "soluk": "#A9B8AE",
+  "kart": "#1A3027",
+  "kart_metin": "#F4F1E8",
+  "golge": "#000000",
+  "cizgi": "#F4F1E8",
+  "iyi": "#A5E887",
+  "kotu": "#FF8A80"
+ },
+ "font": {
+  "baslik": [
+   "caveat/Caveat-VF.ttf",
+   700
+  ],
+  "govde": [
+   "patrickhand/PatrickHand-Regular.ttf",
+   null
+  ],
+  "altyazi": [
+   "patrickhand/PatrickHand-Regular.ttf",
+   null
+  ],
+  "rakam": [
+   "caveat/Caveat-VF.ttf",
+   700
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "karatahta",
+ "kart": "tebesir",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 70,
+  "renk": "#F4F1E8",
+  "kontur": "#213B30",
+  "kontur_kalinlik": 6,
+  "vurgu_modu": "alt",
+  "vurgu_renk": "#FFD966",
+  "kutu_metin": "#213B30",
+  "pasif": "#8FA397"
+ },
+ "muzik": "lofi"
+}

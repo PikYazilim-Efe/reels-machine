@@ -1,0 +1,59 @@
+{
+ "ad": "Retro 80'ler",
+ "ad_en": "Retro 80s",
+ "takma": [
+  "retro 80",
+  "retro 80ler",
+  "synthwave",
+  "80s",
+  "outrun"
+ ],
+ "aciklama": "Mor gökyüzü, çizgili gün batımı, neon ızgara. Synthwave havası.",
+ "uygun": "müzik, oyun, eğlence mekânı, gece hayatı, nostalji",
+ "renk": {
+  "zemin": "#12052E",
+  "zemin2": "#8A1F7A",
+  "metin": "#FFFFFF",
+  "vurgu": "#FF3D7F",
+  "vurgu2": "#FFC94D",
+  "soluk": "#C3B1E8",
+  "kart": "#1B0B3F",
+  "kart_metin": "#FFFFFF",
+  "golge": "#000000",
+  "cizgi": "#22E3FF"
+ },
+ "font": {
+  "baslik": [
+   "righteous/Righteous-Regular.ttf",
+   null
+  ],
+  "govde": [
+   "outfit/Outfit-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "righteous/Righteous-Regular.ttf",
+   null
+  ],
+  "rakam": [
+   "righteous/Righteous-Regular.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "gunbatimi",
+ "kart": "cam",
+ "parilti": true,
+ "giris": "pop",
+ "altyazi": {
+  "boyut": 66,
+  "renk": "#FFFFFF",
+  "kontur": "#12052E",
+  "kontur_kalinlik": 8,
+  "vurgu_modu": "renk",
+  "vurgu_renk": "#22E3FF",
+  "kutu_metin": "#12052E",
+  "pasif": "#9C8CC4"
+ },
+ "muzik": "enerjik"
+}

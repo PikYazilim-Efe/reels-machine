@@ -1,0 +1,60 @@
+{
+ "ad": "Lüks",
+ "ad_en": "Luxury",
+ "takma": [
+  "lüks",
+  "premium",
+  "gold",
+  "altın"
+ ],
+ "aciklama": "Siyah zemin, altın çerçeve, zarif serif başlıklar. Pahalı ve sakin.",
+ "uygun": "kuyumcu, otel, butik, güzellik salonu, restoran, emlak (lüks)",
+ "renk": {
+  "zemin": "#0B0B0C",
+  "zemin2": "#2A2418",
+  "metin": "#F5EFE3",
+  "vurgu": "#D4AF6A",
+  "vurgu2": "#B08D57",
+  "soluk": "#9C9384",
+  "kart": "#16140F",
+  "kart_metin": "#F5EFE3",
+  "golge": "#000000",
+  "cizgi": "#C9A55C",
+  "iyi": "#6FBF8F",
+  "kotu": "#D9695F"
+ },
+ "font": {
+  "baslik": [
+   "dmserifdisplay/DMSerifDisplay-Regular.ttf",
+   null
+  ],
+  "govde": [
+   "manrope/Manrope-VF.ttf",
+   500
+  ],
+  "altyazi": [
+   "dmserifdisplay/DMSerifDisplay-Regular.ttf",
+   null
+  ],
+  "rakam": [
+   "dmserifdisplay/DMSerifDisplay-Regular.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "luks",
+ "kart": "cerceve",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 68,
+  "renk": "#F5EFE3",
+  "kontur": "#0B0B0C",
+  "kontur_kalinlik": 6,
+  "vurgu_modu": "renk",
+  "vurgu_renk": "#D4AF6A",
+  "kutu_metin": "#0B0B0C",
+  "pasif": "#7D766A"
+ },
+ "muzik": "lofi"
+}

@@ -1,0 +1,57 @@
+{
+ "ad": "Minimal",
+ "ad_en": "Minimal",
+ "takma": [
+  "sade",
+  "clean",
+  "simple"
+ ],
+ "aciklama": "Kırık beyaz zemin, büyük siyah başlık, tek vurgu rengi. Her konuya uyar, en temiz görünüm.",
+ "uygun": "eğitim, ipucu, iş dünyası, kişisel marka, emlak",
+ "renk": {
+  "zemin": "#F6F5F1",
+  "zemin2": "#ECEAE3",
+  "metin": "#111111",
+  "vurgu": "#2F5BFF",
+  "vurgu2": "#FF4D2E",
+  "soluk": "#8A8A86",
+  "kart": "#FFFFFF",
+  "kart_metin": "#111111",
+  "golge": "#D9D6CC",
+  "cizgi": "#111111"
+ },
+ "font": {
+  "baslik": [
+   "montserrat/Montserrat-VF.ttf",
+   900
+  ],
+  "govde": [
+   "montserrat/Montserrat-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "montserrat/Montserrat-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "montserrat/Montserrat-VF.ttf",
+   900
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "duz",
+ "kart": "cizgi",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 66,
+  "renk": "#111111",
+  "kontur": "#F6F5F1",
+  "kontur_kalinlik": 0,
+  "vurgu_modu": "kutu",
+  "vurgu_renk": "#2F5BFF",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#9A9A96"
+ },
+ "muzik": "lofi"
+}

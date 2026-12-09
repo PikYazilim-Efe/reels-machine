@@ -1,0 +1,56 @@
+{
+ "ad": "Aurora",
+ "ad_en": "Aurora",
+ "takma": [
+  "gradient",
+  "modern"
+ ],
+ "aciklama": "Koyu zemin üstünde yumuşak mor, camgöbeği ve pembe ışık bulutları. Modern lansman havası.",
+ "uygun": "uygulama, yapay zekâ, ürün lansmanı, teknoloji, girişim",
+ "renk": {
+  "zemin": "#06060E",
+  "zemin2": "#DB2777",
+  "metin": "#FFFFFF",
+  "vurgu": "#7C3AED",
+  "vurgu2": "#06B6D4",
+  "soluk": "#A3AACB",
+  "kart": "#12121F",
+  "kart_metin": "#FFFFFF",
+  "golge": "#000000",
+  "cizgi": "#3B3B5C"
+ },
+ "font": {
+  "baslik": [
+   "unbounded/Unbounded-VF.ttf",
+   700
+  ],
+  "govde": [
+   "manrope/Manrope-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "manrope/Manrope-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "unbounded/Unbounded-VF.ttf",
+   700
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "aurora",
+ "kart": "cam",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 66,
+  "renk": "#FFFFFF",
+  "kontur": "#06060E",
+  "kontur_kalinlik": 7,
+  "vurgu_modu": "kutu",
+  "vurgu_renk": "#7C3AED",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#7F86A8"
+ },
+ "muzik": "lofi"
+}

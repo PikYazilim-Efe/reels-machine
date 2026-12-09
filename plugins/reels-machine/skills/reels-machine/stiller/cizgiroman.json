@@ -1,0 +1,58 @@
+{
+ "ad": "Çizgi roman",
+ "ad_en": "Comic",
+ "takma": [
+  "çizgi roman",
+  "comic book",
+  "comics",
+  "pop art"
+ ],
+ "aciklama": "Sarı ışınlı zemin, noktalı baskı dokusu, kalın siyah çerçeveli paneller. Eğlenceli ve gürültülü.",
+ "uygun": "eğlence, çocuk, oyun, yemek, kampanya duyurusu, mizah",
+ "renk": {
+  "zemin": "#FFD23F",
+  "zemin2": "#FFC300",
+  "metin": "#111111",
+  "vurgu": "#E63946",
+  "vurgu2": "#1D4ED8",
+  "soluk": "#4A4033",
+  "kart": "#FFFFFF",
+  "kart_metin": "#111111",
+  "golge": "#111111",
+  "cizgi": "#111111"
+ },
+ "font": {
+  "baslik": [
+   "bangers/Bangers-Regular.ttf",
+   null
+  ],
+  "govde": [
+   "outfit/Outfit-VF.ttf",
+   700
+  ],
+  "altyazi": [
+   "bangers/Bangers-Regular.ttf",
+   null
+  ],
+  "rakam": [
+   "bangers/Bangers-Regular.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "halftone",
+ "kart": "brutal",
+ "parilti": false,
+ "giris": "pop",
+ "altyazi": {
+  "boyut": 76,
+  "renk": "#FFFFFF",
+  "kontur": "#111111",
+  "kontur_kalinlik": 9,
+  "vurgu_modu": "renk",
+  "vurgu_renk": "#E63946",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#FFFFFF"
+ },
+ "muzik": "enerjik"
+}
