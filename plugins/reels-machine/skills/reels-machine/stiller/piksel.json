@@ -1,0 +1,60 @@
+{
+ "ad": "Piksel",
+ "ad_en": "Pixel",
+ "takma": [
+  "pixel art",
+  "8-bit",
+  "8bit",
+  "retro oyun",
+  "arcade"
+ ],
+ "aciklama": "Koyu ızgara zemin, 8-bit piksel yazı, basamaklı köşeli kartlar. Retro oyun havası.",
+ "uygun": "oyun, e-spor, yazılım, teknoloji eğlencesi, kod",
+ "renk": {
+  "zemin": "#0D0B1F",
+  "zemin2": "#1F1A3D",
+  "metin": "#FFFFFF",
+  "vurgu": "#FFD400",
+  "vurgu2": "#FF4D6D",
+  "soluk": "#8A86B5",
+  "kart": "#1F1A3D",
+  "kart_metin": "#FFFFFF",
+  "golge": "#FF4D6D",
+  "cizgi": "#FFFFFF",
+  "iyi": "#3DDC84"
+ },
+ "font": {
+  "baslik": [
+   "pressstart2p/PressStart2P-Regular.ttf",
+   null
+  ],
+  "govde": [
+   "outfit/Outfit-VF.ttf",
+   700
+  ],
+  "altyazi": [
+   "outfit/Outfit-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "pressstart2p/PressStart2P-Regular.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "piksel",
+ "kart": "piksel",
+ "parilti": false,
+ "giris": "pop",
+ "altyazi": {
+  "boyut": 66,
+  "renk": "#FFFFFF",
+  "kontur": "#0D0B1F",
+  "kontur_kalinlik": 8,
+  "vurgu_modu": "renk",
+  "vurgu_renk": "#FFD400",
+  "kutu_metin": "#0D0B1F",
+  "pasif": "#6E6A99"
+ },
+ "muzik": "enerjik"
+}

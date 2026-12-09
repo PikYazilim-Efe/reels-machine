@@ -1,0 +1,578 @@
+#!/usr/bin/env python3
+"""reels-machine: konu → senaryo → ElevenLabs seslendirme → stil seçilebilen 1080×1920 Reels.
+
+Komutlar:
+  kontrol                         ortamı ve anahtarı kontrol eder (anahtarı göstermez)
+  stiller [--galeri DOSYA]        stilleri listeler; --galeri ile yan yana önizleme görseli üretir
+  marka --ad AD [--logo L] …      logo, renk ve yazı tipinden marka stili üretir (kullanıcı klasörüne)
+  seri-olustur --ad AD …          tekrar eden format: stil, ses, rozet, kapanış, açıklama, bölüm no
+  seriler                         kayıtlı seriler
+  seri-yeni SERI KLASOR --konu K | --konular DOSYA   sıradaki numaralarla bölüm projeleri açar
+  toplu-seslendir KLASOR [--onay] (anahtar yolu) bütün bölümlerin toplam maliyeti, tek onayla üretim
+  toplu KLASOR [--sadece-onizleme] bütün bölümleri üretir/önizler, özet tablo verir
+  sesler [--ara KELIME]           ElevenLabs hesabındaki sesleri ve Türkçe destekleyen modelleri listeler
+  yeni PROJE [--stil AD]          boş proje klasörü oluşturur
+  tahmini PROJE                   kredi harcamadan tahmini zamanlama (önizleme için)
+  seslendir PROJE [--onay]        (API anahtarı yolu) seslendirir; --onay olmadan yalnızca maliyet tahmini
+  ses-al PROJE --ses S --stt J    (bağlayıcı / kendi kaydın) sesi ve kelime zamanlarını projeye alır
+  onizle PROJE [--stil AD]        önizleme kareleri (cikti/onizleme.jpg)
+  uret PROJE [--isci N]           video + kapak + önizleme + kalite kontrol
+  kapak PROJE                     yalnızca kapak
+  qc PROJE                        yalnızca kalite kontrol
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import importlib.util  # noqa: E402
+
+_eksik = [p for m, p in (("PIL", "pillow"), ("numpy", "numpy")) if importlib.util.find_spec(m) is None]
+if _eksik:
+    _req = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "requirements.txt")
+    print(f"Eksik Python paketi: {', '.join(_eksik)}\nKur: {sys.executable} -m pip install -r \"{_req}\"\n"
+          "(macOS'ta 'externally-managed' hatası alırsan sonuna --user ekle ya da bir sanal ortam kullan.)")
+    sys.exit(1)
+
+from motor import elevenlabs as el  # noqa: E402
+from motor import zaman  # noqa: E402
+from motor.ortak import ffmpeg_yolu, font  # noqa: E402
+from motor.stil import stil_listesi  # noqa: E402
+
+
+def _yaz(baslik, satirlar):
+    print(baslik)
+    for s in satirlar:
+        print("  " + s)
+
+
+def kontrol(_):
+    sorun = 0
+    print(f"Python {sys.version.split()[0]}")
+    for mod in ("PIL", "numpy"):
+        try:
+            __import__(mod)
+            print(f"  ✓ {mod}")
+        except ImportError:
+            sorun += 1
+            print(f"  ✗ {mod} yok → pip install {'pillow' if mod == 'PIL' else mod}")
+    try:
+        __import__("fontTools")
+        print("  ✓ fontTools")
+    except ImportError:
+        print("  · fontTools yok (isteğe bağlı) → pip install fonttools")
+    from motor.ortak import ffmpeg_yetenek
+    e = ffmpeg_yolu()
+    if not e:
+        sorun += 1
+        print("  ✗ ffmpeg yok → en kolayı: pip install imageio-ffmpeg (hazır ffmpeg getirir, Homebrew gerekmez)\n"
+              "              ya da macOS: brew install ffmpeg · Ubuntu: sudo apt install ffmpeg · Windows: winget install ffmpeg")
+    else:
+        kaynak_ff = "sistem" if shutil.which("ffmpeg") == e else "imageio-ffmpeg"
+        eksik = ffmpeg_yetenek()
+        if eksik:
+            sorun += 1
+            print(f"  ✗ ffmpeg ({kaynak_ff}) eksik özellik: {', '.join(eksik)} → pip install imageio-ffmpeg ya da tam ffmpeg kur")
+        else:
+            print(f"  ✓ ffmpeg ({kaynak_ff})")
+    if not shutil.which("ffprobe"):
+        print("  · ffprobe yok (gerekmez; süre ve çözünürlük ffmpeg ile okunur)")
+    k, kaynak = el.anahtar_bul(None)
+    if k:
+        print(f"  ✓ ElevenLabs anahtarı bulundu ({kaynak}). Anahtar gösterilmez.")
+        try:
+            kalan = el.kalan_kredi(k)
+            if kalan is not None:
+                print(f"    kalan karakter kredisi: {kalan:,}".replace(",", "."))
+        except el.ElevenHata as e:
+            print(f"    ! {e}")
+    else:
+        print(f"  · ElevenLabs anahtarı yok. Kendi terminalinde ayarla: export {el.ENV_ADI}=... "
+              "(ya da proje klasörüne .env). Anahtarı sohbete yazma.")
+    print("Hazır." if not sorun else f"{sorun} eksik var.")
+    return 1 if sorun else 0
+
+
+GALERI_METIN = "Bu kahve günde üç bin fincan satıyor. Sırrı ne? Birincisi taze çekim. İkincisi doğru su."
+GALERI_PLAN = {"sahneler": [
+    {"tip": "baslik", "ust": "Stil önizleme", "metin": ["Günde 3.000", "fincan satan", "kahve"], "vurgu": 2},
+    {"tip": "liste", "baslangic": "Sırrı ne", "baslik": "Sırrı ne?", "ogeler": [
+        {"metin": "Taze çekim", "baslangic": "Birincisi"}, {"metin": "Doğru su", "baslangic": "İkincisi"}]}]}
+
+
+def stiller(a):
+    lst = stil_listesi()
+    for ad, d in lst:
+        etiket = " [marka]" if d.get("marka") else ""
+        en = f" / {d['ad_en']}" if d.get("ad_en") and d["ad_en"] != d["ad"] else ""
+        print(f"{ad:11} {d['ad']}{en}{etiket}: {d['aciklama']}\n            Uygun: {d.get('uygun', '')}")
+    if a.galeri:
+        from PIL import Image, ImageDraw
+        from motor.proje import Proje
+        tmp = tempfile.mkdtemp()
+        open(os.path.join(tmp, "senaryo.txt"), "w", encoding="utf-8").write(GALERI_METIN)
+        json.dump(GALERI_PLAN, open(os.path.join(tmp, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        zaman.kaydet(os.path.join(tmp, "kelimeler.json"), zaman.tahmini_kelimeler(GALERI_METIN), "galeri")
+        kw, kh = 300, 533
+        sutun = 3
+        satir = (len(lst) + sutun - 1) // sutun
+        sayfa = Image.new("RGB", (sutun * (kw * 2 + 24) + 24, satir * (kh + 70) + 24), (22, 22, 22))
+        d = ImageDraw.Draw(sayfa)
+        for i, (ad, dd) in enumerate(lst):
+            pr = Proje(tmp, ad)
+            x = 24 + (i % sutun) * (kw * 2 + 24)
+            y = 24 + (i // sutun) * (kh + 70)
+            sayfa.paste(pr.kare(1.2).resize((kw, kh)), (x, y))
+            sayfa.paste(pr.kare(pr.sahneler[1]["ogeler"][1]["t"] + .5).resize((kw, kh)), (x + kw + 6, y))
+            en = f" / {dd['ad_en']}" if dd.get("ad_en") and dd["ad_en"] != dd["ad"] else ""
+            d.text((x, y + kh + 14), f"{ad}  ·  {dd['ad']}{en}", fill=(235, 235, 235),
+                   font=font(["montserrat/Montserrat-VF.ttf", 700], 30))
+        sayfa.save(a.galeri, quality=90)
+        shutil.rmtree(tmp, ignore_errors=True)
+        print(f"Galeri: {a.galeri}")
+    return 0
+
+
+def marka(a):
+    from motor import marka as mk
+    renkler = [x.strip() for x in a.renk.split(",")] if a.renk else None
+    yol, st, notlar = mk.olustur(a.ad, logo=a.logo, renkler=renkler, baslik_font=a.baslik_font,
+                                 govde_font=a.govde_font, taban=a.taban, zemin=a.zemin, seffaf_yap=a.seffaf,
+                                 filigran=a.filigran)
+    print(f"Marka stili kaydedildi: {yol}")
+    print(f"  Kullanmak için ayar.json → \"stil\": \"{a.ad}\"  (ya da --stil {a.ad})")
+    r = st["renk"]
+    print(f"  Renkler: zemin {r['zemin']} · metin {r['metin']} · vurgu {r['vurgu']} · vurgu2 {r['vurgu2']}")
+    print(f"  Yazı tipleri: başlık {os.path.basename(st['font']['baslik'][0])} · gövde {os.path.basename(st['font']['govde'][0])}")
+    for n in notlar:
+        print("  ! " + n)
+    if a.onizleme:
+        from PIL import Image
+        from motor.kapak import kapak_ciz
+        from motor.proje import Proje
+        tmp = tempfile.mkdtemp()
+        open(os.path.join(tmp, "senaryo.txt"), "w", encoding="utf-8").write(GALERI_METIN + " Kaydet, lazım olur.")
+        plan = json.loads(json.dumps(GALERI_PLAN))
+        plan["sahneler"].append({"tip": "kapanis", "baslangic": "Kaydet", "metin": ["Kaydet", "lazım olur"],
+                                 "buton": "Kaydet"})
+        json.dump(plan, open(os.path.join(tmp, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        zaman.kaydet(os.path.join(tmp, "kelimeler.json"),
+                     zaman.tahmini_kelimeler(GALERI_METIN + " Kaydet, lazım olur."), "galeri")
+        pr = Proje(tmp, a.ad)
+        kw, kh = 360, 640
+        sayfa = Image.new("RGB", (4 * kw + 50, kh + 20), (22, 22, 22))
+        kareler = [pr.kare(1.2), pr.kare(pr.sahneler[1]["ogeler"][1]["t"] + .5), pr.kare(pr.sahneler[2]["t0"] + .8),
+                   kapak_ciz(pr.stil, {"ust": a.ad.upper(), "metin": ["Marka", "önizlemesi"]})[0]]
+        for i, im in enumerate(kareler):
+            sayfa.paste(im.resize((kw, kh)), (10 + i * (kw + 10), 10))
+        sayfa.save(a.onizleme, quality=90)
+        shutil.rmtree(tmp, ignore_errors=True)
+        print(f"  Önizleme: {a.onizleme}")
+    return 0
+
+
+# ---------------- seri ----------------
+def seri_olustur(a):
+    from motor import seri
+    ses = {"voice_id": a.voice_id or "", "model_id": a.model_id}
+    if a.stil:
+        a.stil = _stil_dogrula(a.stil)
+    yol, s = seri.olustur(
+        a.ad, gorunen_ad=a.gorunen, stil=a.stil, ses=ses, hiz=a.hiz, muzik=a.muzik, sonraki_no=a.baslangic_no,
+        kapanis_cumlesi=a.kapanis_cumlesi or "", kapanis_metin=a.kapanis_metin.split("|") if a.kapanis_metin else [],
+        kapanis_buton=a.buton, hashtagler=[h.strip() for h in a.hashtag.split(",")] if a.hashtag else [],
+        senaryo_kurallari=a.kural or "", sure_hedefi=a.sure, rozet=not a.rozetsiz)
+    print(f"Seri kaydedildi: {yol}")
+    print(f"  {s['gorunen_ad']} · stil {s['stil']} · sıradaki bölüm #{s['sonraki_no']}")
+    if not s["ses"]["voice_id"]:
+        print("  ! Ses seçilmedi: bölümlerin ayar.json'ına ya da seri dosyasına voice_id yazılmalı.")
+    return 0
+
+
+def seriler(_):
+    from motor import seri
+    lst = seri.liste()
+    if not lst:
+        print("Henüz seri yok. Oluştur: reels.py seri-olustur --ad pazartesi-ipucu …")
+        return 0
+    for s in lst:
+        print(f"{s['ad']:<22} {s['gorunen_ad']:<24} stil {s['stil']:<10} sıradaki #{s['sonraki_no']}  "
+              f"({len(s.get('bolumler', []))} bölüm)")
+    return 0
+
+
+def seri_yeni(a):
+    from motor import seri
+    konular = []
+    if a.konu:
+        konular.append(a.konu)
+    if a.konular:
+        konular += [x.strip() for x in open(a.konular, encoding="utf-8") if x.strip() and not x.startswith("#")]
+    if not konular:
+        print("--konu ya da --konular (satır başına bir konu) ver.")
+        return 1
+    s = seri.yukle(a.seri)
+    for konu in konular:
+        k, no = seri.yeni_bolum(a.seri, a.klasor, konu)
+        print(f"  #{no:<3} {konu}  →  {k}")
+    print(f"{len(konular)} bölüm hazır. Her bölümde senaryo.txt, plan.json ve plan → 'aciklama' doldurulmalı.")
+    if s.get("senaryo_kurallari"):
+        print(f"Seri kuralları: {s['senaryo_kurallari']}")
+    if s.get("kapanis_cumlesi"):
+        print(f"Her senaryo şu cümleyle bitmeli: \"{s['kapanis_cumlesi']}\"")
+    return 0
+
+
+# ---------------- toplu ----------------
+def _bolumler(klasor):
+    k = os.path.abspath(klasor)
+    out = sorted(os.path.join(k, d) for d in os.listdir(k) if os.path.isfile(os.path.join(k, d, "plan.json")))
+    if not out:
+        raise SystemExit(f"Proje bulunamadı: {k} altında plan.json içeren klasör yok.")
+    return out
+
+
+def toplu_seslendir(a):
+    """API anahtarı yolu: bütün bölümlerin toplam maliyeti, tek onay, sırayla üretim."""
+    projeler = _bolumler(a.klasor)
+    bekleyen, toplam = [], 0
+    for k in projeler:
+        if not _senaryo_hazir_mi(k):
+            print(f"  - {os.path.basename(k)}: senaryo yazılmamış, atlandı")
+            continue
+        kyol = os.path.join(k, "kelimeler.json")
+        if os.path.exists(os.path.join(k, "ses.mp3")) and zaman.ozet_oku(kyol) == zaman.senaryo_ozeti(_senaryo(k)):
+            print(f"  ✓ {os.path.basename(k)}: ses hazır (senaryo değişmemiş)")
+            continue
+        ayar = json.load(open(os.path.join(k, "ayar.json"), encoding="utf-8"))
+        durum, bilgi = el.seslendir(k, _senaryo(k), ayar.get("ses", {}), onay=False) \
+            if ayar.get("ses", {}).get("voice_id") else ("ses_yok", {})
+        if durum == "onbellek":
+            print(f"  ✓ {os.path.basename(k)}: önbellekte, kredi yok")
+        elif durum == "ses_yok":
+            print(f"  ! {os.path.basename(k)}: voice_id yok")
+        else:
+            bekleyen.append(k)
+            toplam += bilgi["karakter"]
+            print(f"  · {os.path.basename(k)}: {bilgi['karakter']} karakter")
+    if not bekleyen:
+        print("Seslendirilecek bölüm yok.")
+        return 0
+    print(f"Toplam: {len(bekleyen)} bölüm, {toplam} karakter (çoğu modelde ≈ {toplam} kredi).")
+    if not a.onay:
+        print("Kullanıcı onaylarsa: reels.py toplu-seslendir KLASOR --onay")
+        return 2
+    for k in bekleyen:
+        ayar = json.load(open(os.path.join(k, "ayar.json"), encoding="utf-8"))
+        try:
+            durum, _ = el.seslendir(k, _senaryo(k), ayar["ses"], onay=True)
+            print(f"  ✓ {os.path.basename(k)}: {durum}")
+        except el.ElevenHata as e:
+            print(f"  ✗ {os.path.basename(k)}: {e}  (otomatik tekrar denenmedi)")
+            return 1
+    return 0
+
+
+def toplu(a):
+    """Bütün bölümleri işler: sesi olanları üretir, olmayanlara kredisiz önizleme çıkarır, özet verir."""
+    from motor.proje import Proje
+    from motor.qc import HATA, denetle
+    from motor.kapak import kapak_ciz, kapak_metni
+    satirlar = []
+    for k in _bolumler(a.klasor):
+        ad = os.path.basename(k)
+        if not _senaryo_hazir_mi(k):
+            satirlar.append((ad, "—", "senaryo yok", ""))
+            continue
+        kyol = os.path.join(k, "kelimeler.json")
+        try:
+            if not os.path.exists(kyol):
+                zaman.kaydet(kyol, zaman.tahmini_kelimeler(_senaryo(k)), "tahmini")
+            pr = Proje(k, a.stil)
+            if pr.gercek_ses and not a.sadece_onizleme:
+                video = pr.render(isci=a.isci)
+                im, _ = kapak_ciz(pr.stil, kapak_metni(pr.plan))
+                im.save(pr.yol("cikti", "kapak.jpg"), quality=92)
+                open(pr.yol("cikti", "aciklama.txt"), "w", encoding="utf-8").write(pr.aciklama())
+                pr.onizleme()
+                sonuc = denetle(pr, video)
+                hata = [m for s, m in sonuc if s == HATA]
+                satirlar.append((ad, f"{pr.toplam:.0f} sn", "HAZIR" if not hata else "QC HATASI", "; ".join(hata)[:90]))
+            else:
+                pr.onizleme()
+                sonuc = denetle(pr)
+                hata = [m for s, m in sonuc if s == HATA]
+                satirlar.append((ad, f"≈{pr.toplam:.0f} sn", "önizleme (ses bekliyor)", "; ".join(hata)[:90]))
+        except SystemExit as e:
+            satirlar.append((ad, "—", "HATA", str(e)[:90]))
+    print(f"\n{'Bölüm':<34} {'Süre':<8} {'Durum':<24} Not")
+    for r in satirlar:
+        print(f"{r[0][:33]:<34} {r[1]:<8} {r[2]:<24} {r[3]}")
+    hazir = sum(1 for r in satirlar if r[2] == "HAZIR")
+    print(f"\n{hazir}/{len(satirlar)} bölüm yayına hazır. Videolar: <bölüm>/cikti/ (reels.mp4, kapak.jpg, aciklama.txt)")
+    return 0 if all(r[2] in ("HAZIR", "önizleme (ses bekliyor)") for r in satirlar) else 1
+
+
+def sesler(a):
+    k, _ = el.anahtar_bul(None)
+    if not k:
+        print(f"Anahtar yok. Kendi terminalinde: export {el.ENV_ADI}=...  (anahtarı sohbete yazma)")
+        return 1
+    try:
+        vs = el.sesler(k)
+        ms = el.modeller(k)
+    except el.ElevenHata as e:
+        print(e)
+        return 1
+    if a.ara:
+        q = a.ara.lower()
+        vs = [v for v in vs if q in json.dumps(v, ensure_ascii=False).lower()]
+    print(f"{len(vs)} ses:")
+    for v in vs:
+        print(f"  {v['voice_id']}  {v['ad']:<22} {v['cinsiyet']:<7} {v['dil'] or v['aksan']:<12} {v['aciklama']}")
+    print("Türkçe destekleyen modeller:")
+    for m in ms:
+        if m["turkce"]:
+            print(f"  {m['model_id']:<28} {m['ad']}  (karakter maliyet çarpanı: {m['karakter_maliyeti']})")
+    return 0
+
+
+PLAN_SABLON = {
+    "kapak": {"ust": "KISA ETİKET", "metin": ["KAPAK", "BAŞLIĞI"]},
+    "sahneler": [
+        {"tip": "baslik", "metin": ["Kanca cümlesi", "buraya"], "vurgu": 1},
+        {"tip": "rakam", "baslangic": "seslendirmede bu sahnenin başladığı kelimeler", "deger": 73, "son_ek": "%",
+         "alt": "Açıklama"},
+        {"tip": "kapanis", "baslangic": "kapanış kelimeleri", "metin": ["Kaydet", "lazım olur"], "buton": "Kaydet"},
+    ],
+}
+
+
+def _stil_dogrula(ad, proje=None):
+    """Kullanıcının yazdığı stil adını (Türkçe/İngilizce/takma) dosya adına çevirir; bulunamazsa listeyle çıkar."""
+    from motor.stil import stil_coz
+    bulunan = stil_coz(ad, proje)
+    if not bulunan:
+        secenek = ", ".join(f"{x} ({d.get('ad_en', d['ad'])})" for x, d in stil_listesi(proje))
+        raise SystemExit(f"Stil bulunamadı: {ad}. Seçenekler: {secenek}")
+    return bulunan
+
+
+def yeni(a):
+    a.stil = _stil_dogrula(a.stil)
+    k = os.path.abspath(a.proje)
+    if os.path.exists(os.path.join(k, "plan.json")):
+        print(f"Zaten var: {k}")
+        return 1
+    os.makedirs(k, exist_ok=True)
+    json.dump({"stil": a.stil, "ses": {"voice_id": "", "model_id": "eleven_multilingual_v2"}, "hiz": 1.0,
+               "muzik": "stil", "altyazi": True}, open(os.path.join(k, "ayar.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    json.dump(PLAN_SABLON, open(os.path.join(k, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(os.path.join(k, "senaryo.txt"), "w", encoding="utf-8").write("Seslendirilecek düz metin buraya.\n")
+    open(os.path.join(k, ".gitignore"), "w").write(".env\n.onbellek/\n.gecici/\n")
+    print(f"Proje: {k}")
+    return 0
+
+
+def _senaryo(k):
+    return open(os.path.join(k, "senaryo.txt"), encoding="utf-8").read().strip()
+
+
+def _senaryo_hazir_mi(k):
+    m = _senaryo(k)
+    return not ("Seslendirilecek" in m and "buraya." in m) and not m.startswith("[Konu:")
+
+
+def tahmini(a):
+    k = os.path.abspath(a.proje)
+    kel = zaman.tahmini_kelimeler(_senaryo(k))
+    zaman.kaydet(os.path.join(k, "kelimeler.json"), kel, "tahmini")
+    print(f"Tahmini zamanlama: {len(kel)} kelime, ≈{kel[-1]['end']:.1f} sn. (Ses yok; yalnızca önizleme için.)")
+    return 0
+
+
+def seslendir(a):
+    k = os.path.abspath(a.proje)
+    if not _senaryo_hazir_mi(k):
+        print("senaryo.txt hâlâ şablon metni içeriyor; önce senaryoyu yaz.")
+        return 1
+    ayar = json.load(open(os.path.join(k, "ayar.json"), encoding="utf-8"))
+    metin = _senaryo(k)
+    if len(metin) > 2500:
+        print(f"Uyarı: Senaryo {len(metin)} karakter; Reels için uzun (40 sn ≈ 500–700 karakter).")
+    try:
+        durum, bilgi = el.seslendir(k, metin, ayar.get("ses", {}), onay=a.onay)
+    except el.ElevenHata as e:
+        print(f"Seslendirme yapılamadı: {e}")
+        return 1
+    if durum == "onay_gerekli":
+        print(f"Onay gerekli: {bilgi['karakter']} karakter seslendirilecek (model {bilgi['model']}). "
+              "Çoğu modelde karakter başına yaklaşık 1 kredi harcanır; Flash/Turbo modelleri daha ucuzdur.")
+        kk, _ = el.anahtar_bul(k)
+        if kk:
+            kalan = el.kalan_kredi(kk)
+            if kalan is not None:
+                print(f"Hesapta kalan: {kalan:,} karakter.".replace(",", "."))
+        print("Kullanıcı onaylarsa: reels.py seslendir PROJE --onay")
+        return 2
+    print("Önbellekten alındı, kredi harcanmadı." if durum == "onbellek" else "Seslendirme hazır: ses.mp3 + kelimeler.json")
+    return 0
+
+
+def ses_al(a):
+    """Bağlayıcıyla üretilmiş ya da kendi kaydın olan sesi ve konuşmadan-yazıya zamanlarını projeye alır."""
+    import subprocess
+    k = os.path.abspath(a.proje)
+    if not os.path.exists(a.ses):
+        print(f"Ses dosyası yok: {a.ses}")
+        return 1
+    hedef = os.path.join(k, "ses.mp3")
+    if a.ses.lower().endswith(".mp3"):
+        if os.path.abspath(a.ses) != hedef:
+            shutil.copy(a.ses, hedef)
+    else:
+        subprocess.run([ffmpeg_yolu(), "-y", "-loglevel", "error", "-i", a.ses, "-codec:a", "libmp3lame", "-b:a", "192k",
+                        hedef], check=True)
+    stt = zaman.stt_kelimeleri_oku(json.load(open(a.stt, encoding="utf-8")))
+    if not stt:
+        print("Zaman damgası dosyasında kelime bulunamadı (beklenen: words[] içinde text/start/end).")
+        return 1
+    kel, oran = zaman.stt_hizala(_senaryo(k), stt)
+    kaynak = "kayit" if a.kayit else "elevenlabs"
+    zaman.kaydet(os.path.join(k, "kelimeler.json"), kel, kaynak, _senaryo(k))
+    print(f"Ses alındı: {len(kel)} kelime, ≈{kel[-1]['end']:.1f} sn · senaryoyla eşleşme %{oran * 100:.0f}")
+    if oran < .85:
+        print("Uyarı: Ses ile senaryo.txt epey farklı. Okunan metin senaryodan farklıysa senaryo.txt'yi sesle aynı yap.")
+    return 0
+
+
+def _proje(a):
+    from motor.proje import Proje
+    return Proje(a.proje, getattr(a, "stil", None))
+
+
+def onizle(a):
+    pr = _proje(a)
+    print(pr.onizleme())
+    for i, s in enumerate(pr.sahneler, 1):
+        print(f"  {i}. {s['tip']:<13} {s['t0']:6.2f} → {s['t1']:6.2f} sn")
+    return 0
+
+
+def kapak(a):
+    from motor.kapak import kapak_ciz, kapak_metni
+    pr = _proje(a)
+    im, _ = kapak_ciz(pr.stil, kapak_metni(pr.plan))
+    os.makedirs(pr.yol("cikti"), exist_ok=True)
+    yol = pr.yol("cikti", "kapak.jpg")
+    im.save(yol, quality=92)
+    print(yol)
+    return 0
+
+
+def qc(a, video=None):
+    from motor.qc import HATA, denetle
+    pr = _proje(a)
+    video = video or pr.yol("cikti", "reels.mp4")
+    sonuc = denetle(pr, video if os.path.exists(video) else None)
+    simge = {"HATA": "✗", "UYARI": "!", "TAMAM": "✓"}
+    for sev, m in sonuc:
+        print(f"  {simge[sev]} {m}")
+    return 1 if any(s == HATA for s, _ in sonuc) else 0
+
+
+def uret(a):
+    pr = _proje(a)
+    print(f"Stil: {pr.ayar['stil']} · süre ≈ {pr.toplam:.1f} sn · {len(pr.sahneler)} sahne · zamanlama: {pr.kaynak}")
+    video = pr.render(isci=a.isci)
+    print(f"Video: {video}")
+    open(pr.yol("cikti", "aciklama.txt"), "w", encoding="utf-8").write(pr.aciklama())
+    print(f"Açıklama: {pr.yol('cikti', 'aciklama.txt')}")
+    kapak(a)
+    print(pr.onizleme())
+    print("Kalite kontrol:")
+    return qc(a, video)
+
+
+def main():
+    p = argparse.ArgumentParser(description="reels-machine")
+    alt = p.add_subparsers(dest="komut", required=True)
+    alt.add_parser("kontrol")
+    s = alt.add_parser("stiller")
+    s.add_argument("--galeri")
+    s = alt.add_parser("marka", help="logo/renk/yazı tipinden marka stili")
+    s.add_argument("--ad", required=True, help="küçük harf-tire, ör. avlu-kahvalti")
+    s.add_argument("--logo", help="logo dosyası (PNG önerilir)")
+    s.add_argument("--renk", help="'#hex,#hex' (yoksa logodan çıkarılır)")
+    s.add_argument("--baslik-font", help="paket içi aile (montserrat, poppins…) ya da .ttf yolu")
+    s.add_argument("--govde-font", help="paket içi aile ya da .ttf yolu")
+    s.add_argument("--taban", default="minimal", help="minimal, neon, brutal, gazete, pastel, sinema")
+    s.add_argument("--zemin", help="zemin rengi '#hex' (yoksa taban stilinki)")
+    s.add_argument("--seffaf", action="store_true", help="logonun beyaz arka planını şeffaf yap")
+    s.add_argument("--filigran", action="store_true", help="her karede köşede küçük logo")
+    s.add_argument("--onizleme", help="önizleme görseli yolu")
+    s = alt.add_parser("seri-olustur", help="tekrar eden format (seri) tanımla")
+    s.add_argument("--ad", required=True)
+    s.add_argument("--gorunen", help="ekranda görünen seri adı, ör. 'Pazartesi İpucu'")
+    s.add_argument("--stil", default="minimal")
+    s.add_argument("--voice-id")
+    s.add_argument("--model-id", default="eleven_multilingual_v2")
+    s.add_argument("--hiz", type=float, default=1.0)
+    s.add_argument("--muzik", default="stil")
+    s.add_argument("--baslangic-no", type=int, default=1)
+    s.add_argument("--kapanis-cumlesi", help="her bölümün son seslendirme cümlesi")
+    s.add_argument("--kapanis-metin", help="kapanış ekran yazısı, satırlar | ile")
+    s.add_argument("--buton", default="Takip et")
+    s.add_argument("--hashtag", help="'#a,#b' (bölüm başına toplam en fazla 5)")
+    s.add_argument("--kural", help="senaryo kuralları (ton, uzunluk, yapı)")
+    s.add_argument("--sure", default="30–45 sn")
+    s.add_argument("--rozetsiz", action="store_true")
+    alt.add_parser("seriler")
+    s = alt.add_parser("seri-yeni", help="seriden yeni bölüm(ler)")
+    s.add_argument("seri")
+    s.add_argument("klasor", help="bölüm klasörlerinin açılacağı ana klasör")
+    s.add_argument("--konu")
+    s.add_argument("--konular", help="satır başına bir konu olan dosya")
+    s = alt.add_parser("toplu-seslendir", help="(anahtar yolu) bütün bölümler: toplam maliyet, tek onay")
+    s.add_argument("klasor")
+    s.add_argument("--onay", action="store_true")
+    s = alt.add_parser("toplu", help="bütün bölümleri üret/önizle, özet ver")
+    s.add_argument("klasor")
+    s.add_argument("--stil")
+    s.add_argument("--isci", type=int)
+    s.add_argument("--sadece-onizleme", action="store_true")
+    s = alt.add_parser("sesler")
+    s.add_argument("--ara")
+    s = alt.add_parser("yeni")
+    s.add_argument("proje")
+    s.add_argument("--stil", default="minimal")
+    for ad in ("tahmini", "kapak", "qc", "onizle"):
+        s = alt.add_parser(ad)
+        s.add_argument("proje")
+        s.add_argument("--stil")
+    s = alt.add_parser("seslendir")
+    s.add_argument("proje")
+    s.add_argument("--onay", action="store_true")
+    s = alt.add_parser("ses-al")
+    s.add_argument("proje")
+    s.add_argument("--ses", required=True, help="ses dosyası (mp3/wav/m4a)")
+    s.add_argument("--stt", required=True, help="konuşmadan-yazıya JSON (kelime zamanları)")
+    s.add_argument("--kayit", action="store_true", help="kendi ses kaydın")
+    s = alt.add_parser("uret")
+    s.add_argument("proje")
+    s.add_argument("--stil")
+    s.add_argument("--isci", type=int)
+    a = p.parse_args()
+    f = {"kontrol": kontrol, "stiller": stiller, "marka": marka, "seri-olustur": seri_olustur, "seriler": seriler,
+         "seri-yeni": seri_yeni, "toplu-seslendir": toplu_seslendir, "toplu": toplu, "sesler": sesler, "yeni": yeni, "tahmini": tahmini,
+         "seslendir": seslendir, "ses-al": ses_al, "onizle": onizle, "uret": uret, "kapak": kapak, "qc": qc}[a.komut]
+    sys.exit(f(a))
+
+
+if __name__ == "__main__":
+    main()

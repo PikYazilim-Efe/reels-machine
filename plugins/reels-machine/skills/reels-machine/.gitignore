@@ -1,0 +1,6 @@
+.env
+**/.env
+.onbellek/
+.gecici/
+__pycache__/
+*/cikti/

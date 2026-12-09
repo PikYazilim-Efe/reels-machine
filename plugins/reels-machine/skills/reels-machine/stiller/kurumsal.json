@@ -1,0 +1,57 @@
+{
+ "ad": "Kurumsal",
+ "ad_en": "Corporate",
+ "takma": [
+  "business",
+  "profesyonel",
+  "professional"
+ ],
+ "aciklama": "Açık zemin, lacivert yazı, mavi vurgu, yumuşak kartlar. Güven veren, sade ve profesyonel.",
+ "uygun": "B2B, danışmanlık, emlak, hukuk, finans, klinik, LinkedIn",
+ "renk": {
+  "zemin": "#F7F9FC",
+  "zemin2": "#DCE6F5",
+  "metin": "#0B1F3A",
+  "vurgu": "#2563EB",
+  "vurgu2": "#0EA5E9",
+  "soluk": "#5B6B82",
+  "kart": "#FFFFFF",
+  "kart_metin": "#0B1F3A",
+  "golge": "#C9D5E8",
+  "cizgi": "#CBD5E1"
+ },
+ "font": {
+  "baslik": [
+   "manrope/Manrope-VF.ttf",
+   800
+  ],
+  "govde": [
+   "manrope/Manrope-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "manrope/Manrope-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "manrope/Manrope-VF.ttf",
+   800
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "gradyan",
+ "kart": "yumusak",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 64,
+  "renk": "#0B1F3A",
+  "kontur": "#F7F9FC",
+  "kontur_kalinlik": 0,
+  "vurgu_modu": "kutu",
+  "vurgu_renk": "#2563EB",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#94A3B8"
+ },
+ "muzik": "lofi"
+}

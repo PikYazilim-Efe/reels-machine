@@ -1,0 +1,56 @@
+{
+ "ad": "Brutal",
+ "ad_en": "Brutalist",
+ "takma": [
+  "brutalizm",
+  "brutalism"
+ ],
+ "aciklama": "Kâğıt zemin, kalın siyah çerçeveli kartlar, keskin renkli gölgeler. Enerjik ve dikkat çekici.",
+ "uygun": "butik, kafe, girişim, ürün tanıtımı, liste videoları",
+ "renk": {
+  "zemin": "#F3EEE4",
+  "zemin2": "#E4DCCB",
+  "metin": "#111111",
+  "vurgu": "#FF5A1F",
+  "vurgu2": "#14B8A6",
+  "soluk": "#7A7468",
+  "kart": "#FFFFFF",
+  "kart_metin": "#111111",
+  "golge": "#FF5A1F",
+  "cizgi": "#111111"
+ },
+ "font": {
+  "baslik": [
+   "archivoblack/ArchivoBlack-Regular.ttf",
+   null
+  ],
+  "govde": [
+   "rubik/Rubik-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "archivoblack/ArchivoBlack-Regular.ttf",
+   null
+  ],
+  "rakam": [
+   "archivoblack/ArchivoBlack-Regular.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "noktalar",
+ "kart": "brutal",
+ "parilti": false,
+ "giris": "pop",
+ "altyazi": {
+  "boyut": 60,
+  "renk": "#111111",
+  "kontur": "#FFFFFF",
+  "kontur_kalinlik": 0,
+  "vurgu_modu": "kutu",
+  "vurgu_renk": "#FFD43B",
+  "kutu_metin": "#111111",
+  "pasif": "#8C8578"
+ },
+ "muzik": "enerjik"
+}

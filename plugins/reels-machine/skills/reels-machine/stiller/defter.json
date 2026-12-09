@@ -1,0 +1,58 @@
+{
+ "ad": "Defter",
+ "ad_en": "Notebook",
+ "takma": [
+  "not defteri",
+  "notes",
+  "handwritten",
+  "el yazısı"
+ ],
+ "aciklama": "Çizgili defter sayfası, mavi tükenmez el yazısı, sarı yapışkan notlar.",
+ "uygun": "ipuçları, öğrenci içeriği, tarif, kişisel blog, liste videoları",
+ "renk": {
+  "zemin": "#FBF8EF",
+  "zemin2": "#D9D4C7",
+  "metin": "#1E2A4A",
+  "vurgu": "#2F5BD3",
+  "vurgu2": "#E85D75",
+  "soluk": "#6F7486",
+  "kart": "#FFF3A6",
+  "kart_metin": "#1E2A4A",
+  "golge": "#000000",
+  "cizgi": "#9DB8E8"
+ },
+ "font": {
+  "baslik": [
+   "kalam/Kalam-Bold.ttf",
+   null
+  ],
+  "govde": [
+   "patrickhand/PatrickHand-Regular.ttf",
+   null
+  ],
+  "altyazi": [
+   "kalam/Kalam-Bold.ttf",
+   null
+  ],
+  "rakam": [
+   "kalam/Kalam-Bold.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "defter",
+ "kart": "yapiskan",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 68,
+  "renk": "#1E2A4A",
+  "kontur": "#FBF8EF",
+  "kontur_kalinlik": 6,
+  "vurgu_modu": "alt",
+  "vurgu_renk": "#E85D75",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#8A90A3"
+ },
+ "muzik": "lofi"
+}

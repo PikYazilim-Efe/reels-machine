@@ -1,0 +1,13 @@
+{
+  "name": "reels-machine",
+  "version": "1.0.0",
+  "description": "Konudan, kendi ElevenLabs hesabınla seslendirilmiş, altyazılı ve müzikli Türkçe Reels/TikTok/Shorts videosu üretir. 15 stil, 25 sahne türü.",
+  "author": {
+    "name": "Pik Yazılım",
+    "url": "https://github.com/PikYazilim-Efe"
+  },
+  "homepage": "https://github.com/PikYazilim-Efe/reels-machine",
+  "repository": "https://github.com/PikYazilim-Efe/reels-machine",
+  "license": "MIT",
+  "keywords": ["reels", "tiktok", "shorts", "video", "elevenlabs", "turkce", "altyazi"]
+}

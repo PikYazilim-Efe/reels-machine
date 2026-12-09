@@ -1,0 +1,78 @@
+{
+ "kapak": {
+  "ust": "DİKKAT",
+  "metin": [
+   "ANNEN DEĞİL",
+   "O ARAYAN"
+  ]
+ },
+ "sahneler": [
+  {
+   "tip": "baslik",
+   "ust": "Yapay zekâ dolandırıcılığı",
+   "metin": [
+    "Annenin sesiyle",
+    "arayan annen",
+    "olmayabilir"
+   ],
+   "vurgu": 2
+  },
+  {
+   "tip": "rakam",
+   "baslangic": "Yapay zekâ artık",
+   "deger": 3,
+   "son_ek": " saniye",
+   "alt": "Sesini kopyalamak için yeterli kayıt"
+  },
+  {
+   "tip": "uyari",
+   "baslangic": "Dolandırıcılar da",
+   "metin": "Dolandırıcılar bunu kullanıyor"
+  },
+  {
+   "tip": "sohbet",
+   "baslangic": "Arama genelde",
+   "isim": "Annem",
+   "mesajlar": [
+    {
+     "kim": "sol",
+     "metin": "Kaza yaptım",
+     "baslangic": "kaza yaptım"
+    },
+    {
+     "kim": "sol",
+     "metin": "Acil para lazım, hemen gönder",
+     "baslangic": "acil para"
+    }
+   ]
+  },
+  {
+   "tip": "liste",
+   "baslangic": "Peki nasıl",
+   "baslik": "Nasıl anlarsın?",
+   "ogeler": [
+    {
+     "metin": "Kapat ve kendin geri ara",
+     "baslangic": "Birincisi"
+    },
+    {
+     "metin": "Ailenle bir parola belirle",
+     "baslangic": "İkincisi"
+    },
+    {
+     "metin": "Acele ettiriliyorsan şüphelen",
+     "baslangic": "Üçüncüsü"
+    }
+   ]
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Bu videoyu",
+   "metin": [
+    "Ailene gönder",
+    "birini kurtar"
+   ],
+   "buton": "Ailene gönder"
+  }
+ ]
+}

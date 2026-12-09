@@ -1,0 +1,69 @@
+{
+ "kapak": {
+  "ust": "60 YILLIK HİKÂYE",
+  "metin": [
+   "YAPAY ZEKÂ",
+   "DÜN ÇIKMADI"
+  ],
+  "vurgu": 1
+ },
+ "sahneler": [
+  {
+   "tip": "baslik",
+   "ust": "Yapay zekâ",
+   "metin": [
+    "Dün çıkmadı",
+    "60 yıllık hikâye"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "zaman_cizelgesi",
+   "baslangic": "Bin dokuz yüz altmış",
+   "baslik": "Dönüm noktaları",
+   "olaylar": [
+    {
+     "etiket": "1966",
+     "metin": "İlk sohbet botu ELIZA",
+     "baslangic": "Bin dokuz yüz altmış"
+    },
+    {
+     "etiket": "1997",
+     "metin": "Satranç şampiyonu yenildi",
+     "baslangic": "Bin dokuz yüz doksan"
+    },
+    {
+     "etiket": "2017",
+     "metin": "Transformer makalesi",
+     "baslangic": "İki bin on yedide"
+    },
+    {
+     "etiket": "2022",
+     "metin": "Herkes yapay zekâyla sohbet ediyor",
+     "baslangic": "İki bin yirmi ikide"
+    }
+   ]
+  },
+  {
+   "tip": "soru",
+   "baslangic": "Şimdi küçük",
+   "soru": "Hangisi ilk sohbet botudur?",
+   "secenekler": [
+    "ELIZA",
+    "Deep Blue",
+    "Transformer"
+   ],
+   "dogru": 0,
+   "cevap_baslangic": "Cevap"
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Doğru bildiysen",
+   "metin": [
+    "Bildin mi?",
+    "Yorumlara yaz"
+   ],
+   "buton": "Kaydet"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "kapak": {
+  "ust": "EVDE KAHVE",
+  "metin": [
+   "3 HATA",
+   "KAHVENİ BOZUYOR"
+  ],
+  "vurgu": 0
+ },
+ "sahneler": [
+  {
+   "tip": "baslik",
+   "ust": "Evde kahve",
+   "metin": [
+    "Neden kafedeki",
+    "gibi olmuyor?"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "rakam",
+   "baslangic": "Çünkü büyük",
+   "deger": 3,
+   "son_ek": " hata",
+   "alt": "Büyük ihtimalle birini yapıyorsun"
+  },
+  {
+   "tip": "uyari",
+   "baslangic": "birini yapıyorsun",
+   "metin": "Birini yapıyorsun",
+   "alt": "Hangisi olduğuna bak"
+  },
+  {
+   "tip": "madde",
+   "baslangic": "Birinci hata",
+   "no": 1,
+   "metin": "Kaynar su"
+  },
+  {
+   "tip": "rakam",
+   "baslangic": "otuz saniye",
+   "deger": 30,
+   "son_ek": " saniye",
+   "alt": "Kaynattıktan sonra bekle"
+  },
+  {
+   "tip": "madde",
+   "baslangic": "İkinci hata",
+   "no": 2,
+   "metin": "Önceden çekilmiş kahve"
+  },
+  {
+   "tip": "rakam",
+   "baslangic": "Çekilen kahve",
+   "deger": 15,
+   "son_ek": " dakika",
+   "alt": "Aromanın çoğu uçup gider"
+  },
+  {
+   "tip": "madde",
+   "baslangic": "Üçüncü hata",
+   "no": 3,
+   "metin": "Göz kararı ölçü"
+  },
+  {
+   "tip": "rakam",
+   "baslangic": "On beş gram",
+   "deger": 250,
+   "son_ek": " ml",
+   "alt": "15 gram kahveye, tartıyla"
+  },
+  {
+   "tip": "karsilastirma",
+   "baslangic": "Doğrusu şu",
+   "sol": {
+    "baslik": "Yanlış",
+    "maddeler": [
+     "Kaynar su",
+     "Hazır çekilmiş",
+     "Göz kararı"
+    ]
+   },
+   "sag": {
+    "baslik": "Doğru",
+    "maddeler": [
+     "92 °C su",
+     "Taze çekim",
+     "Tartı"
+    ]
+   }
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Bunu kaydet",
+   "metin": [
+    "Kaydet",
+    "yarın lazım olacak"
+   ],
+   "buton": "Kaydet"
+  }
+ ]
+}
