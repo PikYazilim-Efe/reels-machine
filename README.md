@@ -145,6 +145,7 @@ Stilin hazır seçimlerini `ayar.json`'da tek satırla değiştirebilirsin (ya d
 | `altyazi_modu` | 10 | `renk` · `kutu` · `alt` altı çizili · `buyut` · `zipla` · `golge` · `cerceve` · `tek` tek kelime büyük · `bant` · `fosfor` fosforlu kalem |
 | `muzik` | 10 + yok | `lofi` · `enerjik` · `gerilim` · `duygusal` · `kurumsal` · `eglenceli` · `ambient` · `hiphop` · `elektronik` · `sinematik`. Hepsi kodla üretilir, telifsizdir. Dinlemek için: `reels.py secenekler --muzik-dinle muzikler.mp3` |
 | `logo_yerleri` | 10 | `kapanis` · `kapak` · `filigran` (sol üst) · `filigran_orta` · `filigran_sag` · `filigran_alt` · `ilk_sahne` · `son` · `gecis` · `damga` (ortada soluk) |
+| `sinematik` | açık / kapalı | Varsayılan açık: içerik ekranı doldurur, yavaş kamera yaklaşması, zeminde dolaşan ışık, stile özel geçişler (brutal itme · gazete sayfa çevirme · piksel blok · neon glitch · lüks ışık · karatahta silgi · diğerleri yakınlaşma), gren ve vinyet. `false` ile düz görünüm |
 | grafik `tur` | 10 | `sutun` · `yatay` · `cizgi` · `alan` · `pasta` · `halka` · `lolipop` · `yigin` · `ilerleme` · `piktogram` |
 
 Görsel kimlik tarafında 20 zemin deseni, 10 kart tasarımı ve Türkçe harfleri tam destekleyen 21 açık lisanslı yazı tipi ailesi var.

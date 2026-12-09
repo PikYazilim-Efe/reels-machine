@@ -107,6 +107,9 @@ class Proje:
                 raise SystemExit(f"Bilinmeyen logo yeri: {', '.join(yanlis)}. Seçenekler: {', '.join(LOGO_YERLERI)}")
             self.stil.logo_yerleri = set(self.ayar["logo_yerleri"])
 
+    _sinema = None
+    turler = property(lambda self: TURLER)
+
     def yol(self, *p):
         return os.path.join(self.k, *p)
 
@@ -220,14 +223,20 @@ class Proje:
 
     # ---------- kare ----------
     def kare(self, t, log=False):
-        i = max(j for j, s in enumerate(self.sahneler) if s["t0"] <= t + 1e-6)
-        s = self.sahneler[i]
-        c = Tuval(self.stil, self.stil.zemin())
-        c.ilk = i == 0
-        c.anim = self.anim
-        if "damga" in self.stil.logo_yerleri:  # ortada çok soluk büyük logo, içeriğin arkasında
-            self.stil.logo_koy(c, W / 2, 830, 420, .06, etiket="damga")
-        TURLER[s["tip"]](c, t, s)
+        if self.ayar.get("sinematik", True):
+            if self._sinema is None:
+                from .hareket import Sinema
+                self._sinema = Sinema(self)
+            c, i, s = self._sinema.kare(t)
+        else:
+            i = max(j for j, s in enumerate(self.sahneler) if s["t0"] <= t + 1e-6)
+            s = self.sahneler[i]
+            c = Tuval(self.stil, self.stil.zemin())
+            c.ilk = i == 0
+            c.anim = self.anim
+            if "damga" in self.stil.logo_yerleri:  # ortada çok soluk büyük logo, içeriğin arkasında
+                self.stil.logo_koy(c, W / 2, 830, 420, .06, etiket="damga")
+            TURLER[s["tip"]](c, t, s)
         if i == 0 and self.seri and self.seri.get("rozet", True):
             self._rozet(c)
         if self.altyazi and s.get("altyazi", True):

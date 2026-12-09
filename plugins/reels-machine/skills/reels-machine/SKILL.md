@@ -95,6 +95,7 @@ Kurallar:
   - `animasyon` (10): `pop`, `kay`, `dus`, `sol`, `sag`, `buyu`, `kucul`, `don`, `silme`, `bulanik`.
   - `altyazi_modu` (10): `renk`, `kutu`, `alt`, `buyut`, `zipla`, `golge`, `cerceve`, `tek` (tek kelime büyük), `bant`, `fosfor`.
   - `logo_yerleri` (10, marka stillerinde, liste): `kapanis`, `kapak`, `filigran`, `filigran_orta`, `filigran_sag`, `filigran_alt`, `ilk_sahne`, `son`, `gecis`, `damga`.
+  - `sinematik` (varsayılan `true`): içeriği ekranı dolduracak kadar büyütür (en fazla 1,5×), sahnelere yavaş kamera yaklaşması, zemine dolaşan yumuşak ışık, stile özel sahne geçişleri (brutal itme, gazete sayfa, piksel blok, neon glitch, lüks ışık, karatahta silgi, diğerleri yakınlaşma), sabit gren ve vinyet ekler. Düz, hareketsiz eski görünüm için `false`. Dosya biraz büyür (31 sn ≈ 11 MB), üretim biraz uzar.
   - Hepsini açıklamalarıyla görmek için `reels.py secenekler`; müzik havalarını dinletmek için `reels.py secenekler --muzik-dinle muzikler.mp3` üret ve kullanıcıya gönder.
 - `grafik` sahnesinin `tur` alanı 10 çeşit: `sutun`, `yatay`, `cizgi`, `alan`, `pasta`, `halka` (`merkez`, `merkez_alt`), `lolipop`, `yigin`, `ilerleme` (`maks`, varsayılan 100), `piktogram` (100 noktada pay).
 
