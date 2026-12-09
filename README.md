@@ -12,6 +12,7 @@ Claude konuyu araştırır, senaryoyu yazar, senin ElevenLabs hesabınla seslend
 - **25 sahne türü:** kelime kelime çarpan kinetik yazı, "en iyi 5" geri sayımı, mit/gerçek damgası, VS kapışması, indirimli fiyat etiketi, takvim duyurusu, takipçi yorumuna cevap, 10 çeşit grafik, test sorusu, telefon bildirimleri, önce/sonra, kod yazımı…
 - **Her şey seçilebilir:** 10 giriş animasyonu, 10 altyazı modu, telifsiz 10 müzik havası, 10 logo yerleşimi; her biri stilden bağımsız açılıp kapatılabilir.
 - **10 hazır örnek:** kafe kampanyası, emlak ilanı, otel erken rezervasyon, İngilizce kelimeler, aylık rapor… Kopyala, kendi bilginle değiştir.
+- **Kendi videona altyazı:** Kameraya konuştuğun videoyu ver; kelime kelime altyazı eklensin, boşluklar ve "ıı, eee"ler kesilsin, ses düzeltilsin. Yatay video da 9:16'ya oturur.
 - **Marka kiti:** Logonu ver; renkler ve yazı tipleriyle sana özel stil kurulsun, logon her videoda olsun.
 - **Seriler ve toplu üretim:** "Pazartesi İpucu #1, #2, #3…" formatını bir kez kur; haftanın bütün videolarını tek onayla üret.
 - **Gerçek kelime senkronu:** Her kelime konuşulduğu anda yanar, sahneler doğru kelimede değişir. Zamanlar senin senaryona hizalanır, yazım bozulmaz.
@@ -147,6 +148,18 @@ Stilin hazır seçimlerini `ayar.json`'da tek satırla değiştirebilirsin (ya d
 | grafik `tur` | 10 | `sutun` · `yatay` · `cizgi` · `alan` · `pasta` · `halka` · `lolipop` · `yigin` · `ilerleme` · `piktogram` |
 
 Görsel kimlik tarafında 20 zemin deseni, 10 kart tasarımı ve Türkçe harfleri tam destekleyen 21 açık lisanslı yazı tipi ailesi var.
+
+## Kendi videona altyazı
+Kendi çektiğin konuşma videosu için (kameraya anlatım, röportaj, ürün tanıtımı). Seslendirme kredisi harcanmaz; yalnızca konuşmanın kelime zamanları gerekir.
+
+Claude uygulamasında videoyu sohbete ekleyip "buna altyazı ekle, boşlukları kes" demen yeter. Terminalde:
+```bash
+python3 scripts/reels.py altyazi-ekle video.mp4 --stt stt.json --altyazi-modu tek --baslik "Kanca yazısı" --dolgu
+```
+- **Kelime zamanları:** ElevenLabs bağlayıcısıyla yazıya çevirme (Claude halleder), elindeki `.srt`/`.vtt` dosyası ya da API anahtarıyla `--yaziya-cevir`.
+- **Boşluk kesme:** 0,45 saniyeden uzun sessizlikler kesilir (`--esik` ile değişir, `--kesme` kapatır); `--dolgu` "ıı, eee, şey" gibi dolguları da atar.
+- **Görüntü:** Dikey video kırpılır, yatay video bulanık arka planla 1080×1920'ye oturur. 10 altyazı modunun ve 20 stilin hepsi kullanılabilir; altyazı gerçek görüntü üstünde okunsun diye her zaman açık renk ve kalın konturla çizilir.
+- **Ses:** -14 LUFS'a ayarlanır; `--temizle` uğultuyu azaltır, `--muzik lofi` alta müzik koyar (konuşunca kısılır).
 
 ## Seriler ve toplu üretim
 "Her pazartesi bir ipucu" gibi bir formatı bir kez tanımla: stil, ses, açılış rozeti ("Pazartesi İpucu #7"), sabit kapanış, kapak ve açıklama şablonu, hashtag'ler. Sonra haftanın bütün bölümlerini tek seferde üret:

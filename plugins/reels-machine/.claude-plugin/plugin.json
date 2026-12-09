@@ -1,7 +1,7 @@
 {
   "name": "reels-machine",
-  "version": "1.1.0",
-  "description": "Konudan, kendi ElevenLabs hesabınla seslendirilmiş, altyazılı ve müzikli Türkçe Reels/TikTok/Shorts videosu üretir. 20 stil, 25 sahne türü, 10'ar animasyon, altyazı modu, müzik ve grafik.",
+  "version": "1.2.0",
+  "description": "Konudan seslendirilmiş Türkçe Reels/TikTok/Shorts videosu üretir ya da kendi konuşma videona kelime kelime altyazı ekleyip boşlukları keser. 20 stil, 25 sahne türü, 10'ar animasyon, altyazı modu, müzik ve grafik.",
   "author": {
     "name": "Pik Yazılım",
     "url": "https://github.com/PikYazilim-Efe"

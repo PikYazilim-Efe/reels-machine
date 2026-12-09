@@ -1,6 +1,6 @@
 ---
 name: reels-machine
-description: "Konu verildiğinde araştırıp senaryoyu yazan, kullanıcının kendi ElevenLabs hesabıyla (Claude'a bağlı ElevenLabs bağlayıcısı ya da API anahtarı) seslendiren ve seçilen stilde kelime kelime altyazılı, müzikli 1080×1920 Reels/TikTok/Shorts videosunu MP4 olarak üreten skill. Kullanıcı 'video yap', 'Reels üret', 'Shorts hazırla', 'bu konuyu videoya çevir', 'seslendirmeli video' derse kullan. Use when the user wants a finished short vertical video (Reels/TikTok/Shorts) with voiceover and captions generated from a topic or script."
+description: "Konu verildiğinde araştırıp senaryoyu yazan, kullanıcının kendi ElevenLabs hesabıyla (Claude'a bağlı ElevenLabs bağlayıcısı ya da API anahtarı) seslendiren ve seçilen stilde kelime kelime altyazılı, müzikli 1080×1920 Reels/TikTok/Shorts videosunu MP4 olarak üreten skill. Kullanıcı 'video yap', 'Reels üret', 'Shorts hazırla', 'bu konuyu videoya çevir', 'seslendirmeli video' derse kullan. Use when the user wants a finished short vertical video (Reels/TikTok/Shorts) with voiceover and captions generated from a topic or script, or wants word-by-word captions and silence removal on their own talking video."
 argument-hint: "[stil] [konu]  ör. neon deepfake dolandırıcılığı · stiller · seriler"
 ---
 
@@ -102,6 +102,7 @@ Kurallar:
 - `reels.py sahneler` → 25 sahne türü, alanlarıyla; `reels.py sahneler --galeri vitrin.jpg --stil <stil>` → hepsinin görsel vitrini (kullanıcıya göster).
 - `reels.py ornek` → 10 örnek proje; `reels.py ornek <ad> <klasör>` → birini kopyalar (yeni kullanıcıya en hızlı başlangıç).
 - `reels.py secenekler` → animasyon, altyazı modu, müzik, logo yeri ve grafik seçenekleri.
+- `reels.py altyazi-ekle VIDEO` → kullanıcının kendi videosuna altyazı ve sessizlik kesme (aşağıda).
 
 ### 4. Kredisiz önizleme
 ```
@@ -151,6 +152,23 @@ Skill Claude uygulamasında da çalışır; kod Claude'un bulut bilgisayarında 
 - Seslendirmede Yol A'yı (ElevenLabs bağlayıcısı) kullan; bulutta API anahtarı yolu önerilmez.
 - Bitince `cikti/reels.mp4`, `cikti/kapak.jpg` ve `cikti/aciklama.txt`'yi kullanıcıya **dosya olarak gönder**; kullanıcı bulut klasörünü göremez.
 - Marka stilleri ve seriler `~/.config/reels-machine/` altına yazılır ve bulut oturumu bitince kaybolabilir. Oluşturduğun stil ya da seri JSON dosyasını (ve logoyu) kullanıcıya da gönder; sonraki sohbette geri yüklerse proje içindeki `stiller/` klasörüne koy ya da `REELS_MACHINE_EV` ile o klasörü göster.
+
+## Kendi videona altyazı (konuşma videosu)
+Kullanıcı kendi çektiği konuşma videosunu verirse (kameraya anlatım, röportaj, ürün tanıtımı): kelime kelime altyazı ekle, boşlukları kes, sesi düzelt. Seslendirme yok; yalnızca kelime zamanları gerekir.
+- **Hak:** Yalnızca kullanıcının kendi videosu ya da hakkına sahip olduğu video. Başkasının videosunu altyazılayıp yeniden yayınlamaya yardım etme.
+- **Kelime zamanları, üç yol:**
+  - *Bağlayıcı (Claude uygulaması):* Konuşmayı yazıya çevirme aracını önce `estimate_only` ile çağırıp maliyeti göster, onay al. Dosya sohbete eklendiyse ve araç yerel dosyayı doğrudan alamıyorsa, aracın dosya seçicisini aç; kullanıcı aynı videoyu seçer. Sonuçtaki kelime listesini (`words` ya da `words_download_url`) `stt.json` olarak kaydet.
+  - *Altyazı dosyası:* Kullanıcının elindeki `.srt`/`.vtt` (CapCut, YouTube, Premiere) doğrudan kullanılır; zamanlar satır bazlı olduğu için kelime vurgusu yaklaşıktır, bunu söyle.
+  - *API anahtarı (terminal):* `reels.py altyazi-ekle video.mp4 --yaziya-cevir` önce süreyi gösterir, kullanıcı onaylarsa `--onay` ile çalıştır.
+- **Üret:**
+```
+reels.py altyazi-ekle video.mp4 --stt stt.json [--stil neon] [--altyazi-modu tek] [--baslik "Kanca yazısı"]
+                     [--dolgu] [--esik 0.45] [--kesme] [--muzik lofi] [--temizle] [--cikti son.mp4]
+```
+  - Boşluklar varsayılan olarak kesilir (`--esik` saniyeden uzun olanlar; `--kesme` kapatır). `--dolgu` "ıı, eee, şey" gibi dolguları da keser. `--temizle` uğultu ve hışırtıyı azaltır. `--baslik` ilk 3 saniyede üstte büyük kanca yazısı gösterir. Marka stilinde filigran varsa logo eklenir.
+  - Dikey video kırpılarak, yatay video bulanık arka planla 1080×1920'ye getirilir. Altyazı her zaman açık renk ve kalın konturla çizilir (gerçek görüntü üstünde okunsun diye).
+  - Çıktı: `<video>_altyazili.mp4` ve yeni zamanlar (`_zamanlar.json`). Videodan 2–3 kare çıkarıp bak, sonra kullanıcıya gönder.
+  - Öneri: altyazı modu olarak `tek`, `kutu` ya da `zipla` konuşma videolarında en iyi okunur.
 
 ## Seriler ve toplu üretim
 Kullanıcı düzenli bir format istiyorsa ("her pazartesi ipucu", "haftada 5 video", "bu seriden 3 bölüm daha") seri kur ve bölümleri toplu üret.

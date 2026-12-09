@@ -60,3 +60,9 @@ Bu motoru yazarken ve ondan önce yüzlerce kısa video üretirken çarptığım
 - **Hashtag**: açıklama üretilirken 5'ten fazlası zaten kesiliyor; kalite kontrolü kullanıcının yazdığı ham metne bakar ki kesildiğinden haberi olsun.
 - **Grafik göstergeleri** (pasta, halka, yığın, piktogram): grafik boyutu, gösterge satırları ve kaynak satırı sığacak şekilde hesaplanır; sabit boyut altyazıyla çakışıyordu.
 - **Örneklerde tarih**: gün adını elle yazma, hesapla (13 Aralık 2026 Pazar, 19 Aralık 2026 Cumartesi gibi).
+
+## Kendi videona altyazı (v1.2)
+- **Kesme kelime zamanlarına göre yapılır**, ses eşiğine göre değil: konuşma içindeki kısa nefesleri bozmadan yalnızca `esik`ten uzun boşluklar atılır; her parçaya 0,12 sn pay ve 15–20 ms ses geçişi eklenir ki "tık" sesi olmasın.
+- **Altyazı katmanı** kare kare değil, değişen her durum bir kez çizilir (15 fps örnekleme + özet karşılaştırma) ve süresiyle birleştirilir; 30 saniyelik video ~30 saniyede çıkar.
+- **Okunurluk**: stillerin altyazı renkleri kendi zeminleri için seçildi; gerçek görüntü üstünde koyu yazı kaybolur. Bu modda altyazı açık renge çevrilir, kontur en az 7 px olur.
+- **Test**: gerçek bir konuşma kaydına 1,3 sn'lik yapay sessizlikler ve "ıı" dolgusu eklenerek denendi; çıktıda 0,5 sn'den uzun sessizlik kalmadı, kelimeler arası en büyük boşluk 0,44 sn. Gerçek bir kameraya konuşma videosuyla ve API anahtarıyla yazıya çevirme yolu henüz denenmedi.

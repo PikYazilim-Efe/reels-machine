@@ -155,3 +155,28 @@ def seslendir(proje_klasoru, metin, ses, onay=False):
     zaman.kaydet(hedef_kel, kel, "elevenlabs", metin)
     bilgi["kelime"] = len(kel)
     return "uretildi", bilgi
+
+
+def yaziya_cevir(anahtar, dosya, dil="tr"):
+    """ElevenLabs konuşmadan yazıya (Scribe): kelime zamanlı döküm döndürür. Kredi harcar; çağırmadan önce onay al."""
+    import uuid
+    sinir = uuid.uuid4().hex
+    alanlar = {"model_id": "scribe_v1", "timestamps_granularity": "word", "tag_audio_events": "false"}
+    if dil:
+        alanlar["language_code"] = dil
+    govde = b""
+    for k, v in alanlar.items():
+        govde += f"--{sinir}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    govde += (f"--{sinir}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{os.path.basename(dosya)}\"\r\n"
+              f"Content-Type: application/octet-stream\r\n\r\n").encode() + open(dosya, "rb").read() + \
+        f"\r\n--{sinir}--\r\n".encode()
+    req = urllib.request.Request(API + "/v1/speech-to-text", data=govde, method="POST",
+                                 headers={"xi-api-key": anahtar, "Content-Type": f"multipart/form-data; boundary={sinir}",
+                                          "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise ElevenHata(f"Konuşmadan yazıya hata verdi ({e.code}): {e.read().decode()[:300]}") from None
+    except urllib.error.URLError as e:
+        raise ElevenHata(f"ElevenLabs'e bağlanılamadı: {e.reason}") from None
