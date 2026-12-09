@@ -5,13 +5,37 @@ Bir sahne fonksiyonu: f(c, t, s) — c: Tuval, t: saniye, s: sahne sözlüğü (
 import math
 import os
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from .ortak import ICERIK, W, cl, eback, eo, p, rgba, wrap
 
 CX = (ICERIK[0] + ICERIK[2]) // 2          # içerik yatay merkezi (sağdaki buton sütunu hariç)
 GEN = ICERIK[2] - ICERIK[0]                 # kullanılabilir genişlik
 ORTA_Y = 830
+
+
+ANIMASYONLAR = {
+    "pop": "Zıplayarak büyür", "kay": "Aşağıdan kayar", "dus": "Yukarıdan düşer, sekerek oturur",
+    "sol": "Soldan kayar", "sag": "Sağdan kayar", "buyu": "Küçükten büyür (sekmeden)",
+    "kucul": "Büyükten küçülerek oturur", "don": "Hafif dönerek gelir", "silme": "Soldan sağa açılır",
+    "bulanik": "Bulanıktan netleşir",
+}
+ANIM_SURE = {"dus": .5, "silme": .4, "bulanik": .38, "don": .36}
+
+
+def _sekme(k):
+    """Sekerek oturma (bounce) eğrisi."""
+    n, d = 7.5625, 2.75
+    if k < 1 / d:
+        return n * k * k
+    if k < 2 / d:
+        k -= 1.5 / d
+        return n * k * k + .75
+    if k < 2.5 / d:
+        k -= 2.25 / d
+        return n * k * k + .9375
+    k -= 2.625 / d
+    return n * k * k + .984375
 
 
 class Tuval:
@@ -21,22 +45,51 @@ class Tuval:
         self.d = ImageDraw.Draw(self.im, "RGBA")
         self.log = []          # QC için çizilen yazı/kart kutuları
         self.ilk = False       # ilk sahne: giriş animasyonu yok (kanca ilk karede görünmeli)
+        self.anim = None       # ayar.json → "animasyon" stilin giriş animasyonunu ezer
 
-    def giris(self, t, t0, tip=None, sure=.32):
-        """(ölçek, saydamlık, dy) döndürür."""
-        tip = tip or self.stil.d.get("giris", "pop")
+    def efekt(self, t, t0, tip=None, sure=.32):
+        """Giriş animasyonunun bu andaki değerleri: s (ölçek), a (saydamlık), dx, dy, rot (derece),
+        kirp (soldan açılan genişlik oranı), bulanik (piksel)."""
+        tip = tip or self.anim or self.stil.d.get("giris", "pop")
+        e = {"s": 1.0, "a": 1.0, "dx": 0, "dy": 0, "rot": 0.0, "kirp": 1.0, "bulanik": 0.0}
         if self.ilk and t0 <= 0.6:
-            return 1.0, 1.0, 0
+            return e
         if t < t0:
-            return 0, 0, 0
+            e["a"] = 0.0
+            return e
+        sure = ANIM_SURE.get(tip, sure)
         k = p(t, t0, t0 + sure)
         if tip == "pop":
-            return max(eback(k), .02), cl(k * 3), 0
-        return 1.0, cl(k * 2), int(70 * (1 - eo(k)))
+            e.update(s=max(eback(k), .02), a=cl(k * 3))
+        elif tip == "dus":
+            e.update(a=cl(k * 3), dy=int(-170 * (1 - _sekme(k))))
+        elif tip == "sol":
+            e.update(a=cl(k * 2), dx=int(-180 * (1 - eo(k))))
+        elif tip == "sag":
+            e.update(a=cl(k * 2), dx=int(180 * (1 - eo(k))))
+        elif tip == "buyu":
+            e.update(a=cl(k * 2), s=.55 + .45 * eo(k))
+        elif tip == "kucul":
+            e.update(a=cl(k * 2.5), s=1.5 - .5 * eo(k))
+        elif tip == "don":
+            e.update(a=cl(k * 2.5), s=.82 + .18 * eo(k), rot=-14 * (1 - eo(k)))
+        elif tip == "silme":
+            e.update(a=cl(k * 6), kirp=max(.02, eo(k)))
+        elif tip == "bulanik":
+            e.update(a=cl(k * 2), bulanik=10 * (1 - eo(k)), s=1.06 - .06 * eo(k))
+        else:  # kay
+            e.update(a=cl(k * 2), dy=int(70 * (1 - eo(k))))
+        return e
+
+    def giris(self, t, t0, tip=None, sure=.32):
+        """(ölçek, saydamlık, dy) döndürür; sahnelerin doğrudan çizdiği şekiller için."""
+        e = self.efekt(t, t0, tip, sure)
+        return e["s"], e["a"], e["dy"]
 
     def koy(self, sprite, cx, cy, t, t0, tip=None, etiket="yazi", cikis=None, hiza="orta"):
         """hiza='orta': (cx, cy) metnin merkezi; hiza='sol': cx metnin sol kenarı."""
-        s, a, dy = self.giris(t, t0, tip)
+        e = self.efekt(t, t0, tip)
+        s, a = e["s"], e["a"]
         if cikis is not None and t > cikis - .12:
             a *= cl((cikis - t) / .12)
         if a <= .01:
@@ -45,6 +98,10 @@ class Tuval:
         if s != 1.0:
             w, h = max(2, int(im.width * s)), max(2, int(im.height * s))
             im = im.resize((w, h), Image.BILINEAR)
+        if e["bulanik"] > .5:
+            im = im.filter(ImageFilter.GaussianBlur(e["bulanik"]))
+        if e["kirp"] < .999:
+            im = im.crop((0, 0, max(1, int(im.width * e["kirp"])), im.height))
         if a < .99:
             im = im.copy()
             im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
@@ -52,22 +109,30 @@ class Tuval:
         gw = sprite.info.get("genislik", sprite.width)
         if hiza == "sol":
             mx -= gw / 2
-        x = int(cx - mx * s)
-        y = int(cy - my * s + dy)
+        x = int(cx - mx * s + e["dx"])
+        y = int(cy - my * s + e["dy"])
+        if abs(e["rot"]) > .2:
+            w0, h0 = im.size
+            im = im.rotate(e["rot"], expand=True, resample=Image.BICUBIC)
+            x -= (im.width - w0) // 2
+            y -= (im.height - h0) // 2
         self.im.paste(im, (x, y), im)
         pad = sprite.info.get("pad", 0)
         gh = sprite.info.get("yukseklik", sprite.height)
         self.log.append((x + pad * s, y + pad * s, x + (pad + gw) * s, y + (pad + gh) * s, etiket))
 
     def kart(self, box, t, t0, dolgu=None, golge=None, cikis=None):
-        s, a, dy = self.giris(t, t0)
+        e = self.efekt(t, t0)
+        s, a, dy = e["s"], e["a"], e["dy"] + 0
+        if e["kirp"] < .999:  # silme: kart soldan açılır
+            box = (box[0], box[1], box[0] + (box[2] - box[0]) * e["kirp"], box[3])
         if cikis is not None and t > cikis - .12:
             a *= cl((cikis - t) / .12)
         if a <= .01:
             return
         x0, y0, x1, y1 = box
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        sb = [cx + (x0 - cx) * s, cy + (y0 - cy) * s + dy, cx + (x1 - cx) * s, cy + (y1 - cy) * s + dy]
+        sb = [cx + (x0 - cx) * s + e["dx"], cy + (y0 - cy) * s + dy, cx + (x1 - cx) * s + e["dx"], cy + (y1 - cy) * s + dy]
         self.stil.kart(self.d, sb, a, dolgu, golge)
         self.log.append((*box, "kart"))
 

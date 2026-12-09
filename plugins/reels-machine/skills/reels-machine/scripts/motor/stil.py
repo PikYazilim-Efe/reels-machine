@@ -17,6 +17,15 @@ def _stil_klasorleri(proje=None):
     return k
 
 
+LOGO_YERLERI = {
+    "kapanis": "Kapanış sahnesinde, çağrının üstünde", "kapak": "Kapak görselinde",
+    "filigran": "Her karede sol üstte küçük", "filigran_orta": "Her karede üst ortada küçük",
+    "filigran_sag": "Her karede sağ üstte küçük", "filigran_alt": "Her karede altyazının altında küçük",
+    "ilk_sahne": "Yalnızca ilk sahnede, üstte", "son": "Videonun son 1,5 saniyesinde üstte belirir",
+    "gecis": "Her sahne geçişinde üstte kısa bir an", "damga": "Ortada çok soluk büyük logo (içeriğin arkasında)",
+}
+
+
 def _anahtar(s):
     """Stil adı eşleştirme: büyük/küçük harf, Türkçe karakter, boşluk ve tire önemsiz."""
     s = str(s).replace("I", "ı").replace("İ", "i").lower()
@@ -211,6 +220,19 @@ class Stil:
             d1 = np.sqrt(((xs - W * .5) / W) ** 2 + ((ys - H * .35) / H) ** 2)
             k = np.clip(1 - d1 * 1.8, 0, 1) ** 2
             arr = z1 + (z2 - z1) * k[..., None]
+        elif tip == "yildizli":
+            arr = np.broadcast_to(z1, (H, W, 3)).copy()
+            for (cx, cy, rx, ry, renk, g) in ((W * .8, H * .25, 520, 380, z2, .45), (W * .1, H * .75, 480, 420, v1, .18)):
+                kk = np.exp(-(((xs - cx) / rx) ** 2 + ((ys - cy) / ry) ** 2)) * g
+                arr += (renk - arr) * kk[..., None]
+        elif tip == "dalga":
+            k = np.clip(ys / H, 0, 1)[..., None]
+            arr = z1 * (1 - k) + z2 * k
+            for j, (yuk, gen, faz, renk, g) in enumerate(((1490, 40, .0, v2, .20), (1590, 50, 1.7, v2 * .5 + z2 * .5, .35),
+                                                          (1710, 40, 3.1, z2, .55))):
+                dalga_y = yuk + gen * np.sin(xs / W * np.pi * 2.2 + faz) + 18 * np.sin(xs / W * np.pi * 7 + faz * 2)
+                m = (ys > dalga_y)[..., None]
+                arr = np.where(m, arr * (1 - g) + renk * g, arr)
         elif tip == "cizgili":
             k = ((ys / H) * .8 + (xs / W) * .2)[..., None]
             arr = z1 * (1 - k) + z2 * k
@@ -255,6 +277,49 @@ class Stil:
                 x, y = int(rng.integers(0, W // 40)) * 40, int(rng.integers(0, H // 40)) * 40
                 renk = self.r["vurgu"] if rng.random() < .5 else self.r["vurgu2"]
                 d.rectangle([x + 1, y + 1, x + 39, y + 39], fill=rgba(renk, float(rng.uniform(.08, .3))))
+        elif tip == "yildizli":
+            for _ in range(260):
+                x, y = float(rng.uniform(0, W)), float(rng.uniform(0, H))
+                r = float(rng.choice([1.2, 1.6, 2.2, 3.2], p=[.5, .3, .15, .05]))
+                d.ellipse([x - r, y - r, x + r, y + r], fill=rgba(cz, float(rng.uniform(.35, 1))))
+        elif tip == "izgara":
+            for x in range(0, W, 36):
+                d.line([(x, 0), (x, H)], fill=rgba(cz, .28 if x % 180 == 0 else .1), width=2 if x % 180 == 0 else 1)
+            for y in range(0, H, 36):
+                d.line([(0, y), (W, y)], fill=rgba(cz, .28 if y % 180 == 0 else .1), width=2 if y % 180 == 0 else 1)
+        elif tip == "bokeh":
+            katman = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            dk = ImageDraw.Draw(katman)
+            palet = [self.r["vurgu"], self.r["vurgu2"], self.r["zemin2"]]
+            for _ in range(38):
+                x, y = float(rng.uniform(-60, W + 60)), float(rng.uniform(-60, H + 60))
+                r = float(rng.uniform(30, 120))
+                dk.ellipse([x - r, y - r, x + r, y + r], fill=rgba(palet[int(rng.integers(0, 3))], float(rng.uniform(.12, .35))))
+            katman = katman.convert("RGBa").filter(ImageFilter.GaussianBlur(10)).convert("RGBA")  # koyu kenar olmasın
+            im.paste(katman, (0, 0), katman)
+            d = ImageDraw.Draw(im, "RGBA")
+        elif tip == "konfeti":
+            palet = [self.r["vurgu"], self.r["vurgu2"], self.r["iyi"], self.r["cizgi"]]
+            for _ in range(140):
+                x, y = float(rng.uniform(0, W)), float(rng.uniform(0, H))
+                if 280 < y < 1460 and 70 < x < 1010:  # içerik ve altyazı alanına konfeti düşmez
+                    continue
+                w_, h_ = float(rng.uniform(10, 24)), float(rng.uniform(5, 10))
+                aci = float(rng.uniform(0, np.pi))
+                ca, sa = np.cos(aci), np.sin(aci)
+                pts = [(x + ca * dx - sa * dy, y + sa * dx + ca * dy) for dx, dy in
+                       ((-w_, -h_), (w_, -h_), (w_, h_), (-w_, h_))]
+                d.polygon(pts, fill=rgba(palet[int(rng.integers(0, 4))], float(rng.uniform(.55, .95))))
+        elif tip == "geometrik":
+            adim = 180
+            for gy in range(-1, H // adim + 2):
+                for gx in range(-1, W // adim + 2):
+                    x0, y0 = gx * adim + (adim / 2 if gy % 2 else 0), gy * adim
+                    for tri in (((x0, y0), (x0 + adim, y0), (x0 + adim / 2, y0 + adim)),
+                                ((x0 + adim / 2, y0 + adim), (x0 + adim, y0), (x0 + adim * 1.5, y0 + adim))):
+                        ton = float(rng.uniform(-.06, .06))
+                        renk = self.r["zemin2"] if ton > 0 else self.r["zemin"]
+                        d.polygon(tri, fill=rgba(renk, abs(ton) * 9))
         elif tip == "luks":
             for i, w in ((44, 3), (58, 1)):
                 d.rectangle([i, i, W - 1 - i, H - 1 - i], outline=rgba(cz, .8), width=w)
@@ -302,6 +367,12 @@ class Stil:
                         (x0 + k + ox, y1 - k + oy), (x0 + ox, y1 - k + oy), (x0 + ox, y0 + k + oy), (x0 + k + ox, y0 + k + oy)]
             d.polygon(kose(off, off), fill=rgba(golge or self.r["golge"], a))
             d.polygon(kose(0, 0), fill=rgba(dolgu, a), outline=rgba(self.r["cizgi"], a), width=6)
+        elif tip == "isikli":  # neon ışıklı kenar
+            d.rounded_rectangle([x0, y0, x1, y1], radius=22, fill=rgba(dolgu, a * .72))
+            renk = golge or self.r["vurgu"]
+            for gw, ga in ((18, .07), (12, .12), (7, .22), (3, 1)):
+                d.rounded_rectangle([x0 - gw / 2, y0 - gw / 2, x1 + gw / 2, y1 + gw / 2], radius=22 + gw // 2,
+                                    outline=rgba(renk, a * ga), width=gw if gw > 3 else 3)
         elif tip == "bant":
             d.rectangle([x0, y0, x1, y1], fill=rgba(dolgu, a))
             d.rectangle([x0, y0, x0 + 18, y1], fill=rgba(self.r["vurgu"], a))

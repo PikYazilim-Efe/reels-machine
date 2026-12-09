@@ -35,7 +35,7 @@ Kullanıcı skili komutla çağırabilir. Komuttan sonra yazdığı: `$ARGUMENTS
 ### 1. Brif (tek mesajda, eksik olanları sor)
 - Konu ve hedef: bilgi mi, uyarı mı, ürün tanıtımı mı, liste mi?
 - Süre: varsayılan 30–45 sn (senaryo ≈ 450–700 karakter). 60 sn'yi ancak hikâye gerektiriyorsa aş.
-- **Stil:** Komutta stil verildiyse onu kullan. Verilmediyse `reels.py stiller --galeri stiller.jpg` ile galeriyi üret, görseli kullanıcıya göster ve seçtir. Stiller (15, Türkçe / İngilizce adlarıyla): minimal (Minimal), neon (Neon), brutal (Brutalist), gazete (Newspaper), pastel (Pastel), sinema (Cinema), kurumsal (Corporate), karatahta (Chalkboard), cizgiroman (Comic), retro (Retro 80s), defter (Notebook), aurora (Aurora), piksel (Pixel), luks (Luxury), haber (News). İkisi de, büyük-küçük harf ve Türkçe karakter fark etmeksizin, takma adlar da çalışır (ör. "lüks", "luxury", "synthwave", "8-bit"). Her stilin `uygun` alanı hangi işe yaradığını söyler; kullanıcının sektörüne göre 2–3 tanesini öner.
+- **Stil:** Komutta stil verildiyse onu kullan. Verilmediyse `reels.py stiller --galeri stiller.jpg` ile galeriyi üret, görseli kullanıcıya göster ve seçtir. Stiller (20, Türkçe / İngilizce adlarıyla): minimal (Minimal), neon (Neon), brutal (Brutalist), gazete (Newspaper), pastel (Pastel), sinema (Cinema), kurumsal (Corporate), karatahta (Chalkboard), cizgiroman (Comic), retro (Retro 80s), defter (Notebook), aurora (Aurora), piksel (Pixel), luks (Luxury), haber (News), uzay (Space), parti (Party), blueprint (Blueprint), okyanus (Ocean), sehir (City Lights). Türkçe/İngilizce ad, büyük-küçük harf, Türkçe karakter ve takma adlar (ör. "lüks", "luxury", "synthwave", "8-bit", "konfeti") hepsi çalışır. Her stilin `uygun` alanı hangi işe yaradığını söyler; kullanıcının sektörüne göre 2–3 tanesini öner.
 - **Ses:** Bağlayıcı varsa ses arama aracıyla Türkçe (`languages: ["tr"]`) sesleri listele, kullanıcının tarifine uyanı öner. Terminal yolunda `reels.py sesler --ara turkish`. Seçilen ID'yi `ayar.json → ses.voice_id`'ye yaz. Ses ID'si gizli değildir.
 - `turkce-sosyal-medya` skill'i kuruluysa kategori kurallarını ve kanca formülünü oradan al.
 
@@ -90,7 +90,18 @@ Kurallar:
 - `telefon` ve `once_sonra` için kullanıcının kendi görsellerini kullan; başkasına ait ekran görüntüsü ya da fotoğrafı izinsiz kullanma. Ekran görüntüsündeki kişisel bilgileri (isim, numara, adres) önceden kapat.
 - Bir sahnede içerik altyazıyla çakışırsa QC hata verir; içeriği kısalt ya da o sahneye `"altyazi": false` ekle.
 - `kapak`: `{"ust": "KISA ETİKET", "metin": ["KAPAK", "BAŞLIĞI"], "vurgu": 1}`.
-- `ayar.json`: `stil`, `ses.voice_id`, `ses.model_id` (varsayılan `eleven_multilingual_v2`), `hiz` (1.0–1.15; sesi kredisiz hızlandırır), `muzik` (`stil`, `lofi`, `enerjik`, `gerilim`, `yok`), `muzik_seviye` (0.55), `altyazi` (true).
+- `ayar.json`: `stil`, `ses.voice_id`, `ses.model_id` (varsayılan `eleven_multilingual_v2`), `hiz` (1.0–1.15; sesi kredisiz hızlandırır), `muzik_seviye` (0.55), `altyazi` (true) ve stilin seçimlerini ezen dört ayar:
+  - `muzik`: `stil` (stilin seçtiği) ya da 10 havadan biri: `lofi`, `enerjik`, `gerilim`, `duygusal`, `kurumsal`, `eglenceli`, `ambient`, `hiphop`, `elektronik`, `sinematik`; ya da `yok`.
+  - `animasyon` (10): `pop`, `kay`, `dus`, `sol`, `sag`, `buyu`, `kucul`, `don`, `silme`, `bulanik`.
+  - `altyazi_modu` (10): `renk`, `kutu`, `alt`, `buyut`, `zipla`, `golge`, `cerceve`, `tek` (tek kelime büyük), `bant`, `fosfor`.
+  - `logo_yerleri` (10, marka stillerinde, liste): `kapanis`, `kapak`, `filigran`, `filigran_orta`, `filigran_sag`, `filigran_alt`, `ilk_sahne`, `son`, `gecis`, `damga`.
+  - Hepsini açıklamalarıyla görmek için `reels.py secenekler`; müzik havalarını dinletmek için `reels.py secenekler --muzik-dinle muzikler.mp3` üret ve kullanıcıya gönder.
+- `grafik` sahnesinin `tur` alanı 10 çeşit: `sutun`, `yatay`, `cizgi`, `alan`, `pasta`, `halka` (`merkez`, `merkez_alt`), `lolipop`, `yigin`, `ilerleme` (`maks`, varsayılan 100), `piktogram` (100 noktada pay).
+
+### Keşif komutları
+- `reels.py sahneler` → 25 sahne türü, alanlarıyla; `reels.py sahneler --galeri vitrin.jpg --stil <stil>` → hepsinin görsel vitrini (kullanıcıya göster).
+- `reels.py ornek` → 10 örnek proje; `reels.py ornek <ad> <klasör>` → birini kopyalar (yeni kullanıcıya en hızlı başlangıç).
+- `reels.py secenekler` → animasyon, altyazı modu, müzik, logo yeri ve grafik seçenekleri.
 
 ### 4. Kredisiz önizleme
 ```
@@ -124,7 +135,7 @@ Senaryo değişirse yeni seslendirme gerekir: yine maliyet + onay.
 ```
 reels.py uret PROJE
 ```
-Çıktılar `PROJE/cikti/`: `reels.mp4`, `kapak.jpg`, `onizleme.jpg`. Kalite kontrol otomatik çalışır: ilk kare kancası, güvenli alan taşması, sahne süreleri, çizilemeyen karakterler, 1080×1920, ses yüksekliği (hedef ≈ -14 LUFS).
+Çıktılar `PROJE/cikti/`: `reels.mp4`, `kapak.jpg`, `onizleme.jpg`. Kalite kontrol otomatik çalışır (20 denetim): ilk kare kancası, güvenli alan taşması, altyazı çakışması, sahne süreleri, çizilemeyen karakterler, ekran yazısı uzunluğu, renk kontrastı, konuşma hızı, hashtag sayısı ve genel etiketler, 1080×1920, ses yüksekliği (hedef ≈ -14 LUFS) ve diğerleri.
 - **HATA** varsa teslim etme; planı düzelt ve yalnızca `uret`'i tekrar çalıştır.
 - Videodan 3–4 kare çıkarıp kendin bak (`ffmpeg -ss <sn> -i cikti/reels.mp4 -frames:v 1 kare.png`; sistemde ffmpeg yoksa `python3 -c "import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())"` yolunu kullan).
 

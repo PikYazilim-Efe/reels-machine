@@ -1,4 +1,4 @@
-"""Kalite kontrol: süre, ses, ses yüksekliği, güvenli alan, ilk kare kancası, tempo, eksik karakterler."""
+"""Kalite kontrol (20 denetim): içerik, zamanlama, okunurluk, güvenli alan, açıklama ve video dosyası."""
 import json
 import os
 import re
@@ -67,6 +67,41 @@ def denetle(pr, video=None):
                        "Yeniden seslendir ya da eski metne dön.")
     if not (pr.plan.get("aciklama") or "").strip():
         ekle(UYARI, "plan.json → 'aciklama' boş; paylaşım metni yazılmadı.")
+    # konuşma hızı (gerçek seste)
+    if pr.gercek_ses and len(pr.kelimeler) > 8:
+        sure_konusma = pr.kelimeler[-1]["end"] - pr.kelimeler[0]["start"]
+        hiz = len(pr.kelimeler) / max(1, sure_konusma)
+        if hiz > 3.8:
+            ekle(UYARI, f"Konuşma çok hızlı: saniyede {hiz:.1f} kelime (rahat dinlenen aralık ≈ 2–3,5). "
+                        f"Metni kısalt ya da 'hiz' ayarını düşür.")
+        elif hiz < 1.6:
+            ekle(UYARI, f"Konuşma yavaş: saniyede {hiz:.1f} kelime. Tempo düşebilir; 'hiz' 1.05–1.1 deneyebilirsin.")
+    # renk kontrastı (özellikle marka stillerinde)
+    from .marka import kontrast
+    z = pr.stil.r["zemin"]
+    for ad, renk in (("metin", pr.stil.r["metin"]), ("vurgu", pr.stil.r["vurgu"]),
+                     ("altyazı", tuple(int(pr.stil.alt["renk"][i:i + 2], 16) for i in (1, 3, 5)))):
+        oran = kontrast(tuple(renk), tuple(z))
+        if oran < 3:
+            ekle(UYARI, f"Stilin {ad} rengi zemin üzerinde zor okunuyor (kontrast {oran:.1f}:1, en az 3:1 önerilir).")
+    # açıklama: hashtag sayısı ve genel etiketler
+    acik = pr.plan.get("aciklama") or ""
+    etiketler = re.findall(r"#\w+", acik)
+    if len(etiketler) > 5:
+        ekle(UYARI, f"Açıklamada {len(etiketler)} hashtag var; Instagram en fazla 5'e izin verdiği için ilk 5'i "
+                    f"kullanıldı, gerisi kesildi. En önemli 5'ini sen seç.")
+    genel = {"#keşfet", "#keşfetteyiz", "#kesfet", "#fyp", "#foryou", "#viral", "#explore", "#explorepage"}
+    gereksiz = [e for e in etiketler if e.lower() in genel]
+    if gereksiz:
+        ekle(UYARI, f"Genel etiketler erişim getirmez, yer kaplar: {' '.join(gereksiz)}. Konuya özel etiket kullan.")
+    # ekran yazısı uzunluğu
+    for i, s in enumerate(pr.sahneler):
+        if s["tip"] == "baslik":
+            satirlar = s["metin"] if isinstance(s["metin"], list) else [s["metin"]]
+            if len(satirlar) > 3 or any(len(str(x).split()) > 4 for x in satirlar):
+                ekle(UYARI, f"Sahne {i + 1} (baslik): ekran yazısı uzun. Satır başına en fazla 4 kelime, en fazla 3 satır.")
+        elif s["tip"] == "kinetik" and len(s["metin"].split()) > 14:
+            ekle(UYARI, f"Sahne {i + 1} (kinetik): {len(s['metin'].split())} kelime; kinetik yazı 14 kelimeyi geçmesin.")
     im, log = pr.kare(0.0, log=True)
     if not [b for b in log if b[4] != "altyazi"]:
         ekle(HATA, "İlk karede yazı yok: kanca 0. saniyede görünmeli.")

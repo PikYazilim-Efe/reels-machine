@@ -499,6 +499,103 @@ def uret(a):
     return qc(a, video)
 
 
+# ---------------- keşif komutları ----------------
+ORNEK_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ornekler")
+
+
+def ornek(a):
+    """Örnek projeleri listeler ya da birini yeni bir klasöre kopyalar."""
+    adlar = sorted(d for d in os.listdir(ORNEK_DIR) if os.path.isdir(os.path.join(ORNEK_DIR, d)))
+    if not a.ad:
+        print("Örnek projeler (kopyala: reels.py ornek <ad> <hedef-klasör>):")
+        for ad in adlar:
+            ay = json.load(open(os.path.join(ORNEK_DIR, ad, "ayar.json"), encoding="utf-8"))
+            pl = json.load(open(os.path.join(ORNEK_DIR, ad, "plan.json"), encoding="utf-8"))
+            turler = sorted({x["tip"] for x in pl["sahneler"]})
+            print(f"  {ad:24} stil: {ay.get('stil', 'minimal'):11} sahneler: {', '.join(turler)}")
+        return 0
+    if a.ad not in adlar:
+        raise SystemExit(f"Örnek yok: {a.ad}. Seçenekler: {', '.join(adlar)}")
+    if not a.hedef:
+        raise SystemExit("Hedef klasörü ver: reels.py ornek <ad> <hedef-klasör>")
+    hedef = os.path.abspath(a.hedef)
+    if os.path.exists(hedef) and os.listdir(hedef):
+        raise SystemExit(f"Hedef klasör boş değil: {hedef}")
+    shutil.copytree(os.path.join(ORNEK_DIR, a.ad), hedef, dirs_exist_ok=True)
+    print(f"Kopyalandı: {hedef}\nKredisiz önizleme: reels.py tahmini {hedef} && reels.py onizle {hedef}")
+    return 0
+
+
+def sahneler(a):
+    """Sahne türlerini (Türkçe/İngilizce ad ve alanlarıyla) listeler; --galeri ile hepsinin görselini üretir."""
+    from motor.proje import ALANLAR, TIP_EN, Proje
+    if not a.galeri:
+        for tip, alan in ALANLAR.items():
+            print(f"  {tip:16} / {TIP_EN.get(tip, tip):13} {alan}")
+        print(f"Toplam {len(ALANLAR)} sahne türü. Görsel vitrin: reels.py sahneler --galeri vitrin.jpg [--stil neon]")
+        return 0
+    from PIL import Image, ImageDraw
+    with tempfile.TemporaryDirectory() as tmp:
+        k = os.path.join(tmp, "vitrin")
+        shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vitrin"), k)
+        for i, (r1, r2) in enumerate((((236, 120, 80), (60, 40, 120)), ((40, 160, 140), (250, 220, 120)))):
+            im = Image.new("RGB", (900, 1200), r1)
+            d = ImageDraw.Draw(im)
+            for j in range(12):
+                d.ellipse([60 + j * 60, 200 + (j % 3) * 260, 360 + j * 60, 500 + (j % 3) * 260], fill=r2)
+            im.save(os.path.join(k, f"foto{i + 1}.jpg"), quality=85)
+        zaman.kaydet(os.path.join(k, "kelimeler.json"), zaman.tahmini_kelimeler(_senaryo(k)), "galeri")
+        pr = Proje(k, a.stil)
+        pr.kaynak = "galeri"
+        kw, kh, lab, sut = 216, 384, 34, 5
+        sat = -(-len(pr.sahneler) // sut)
+        o = Image.new("RGB", (sut * kw, sat * (kh + lab)), (18, 18, 20))
+        d = ImageDraw.Draw(o)
+        f = font(["montserrat/Montserrat-VF.ttf", 700], 15)
+        for i, s in enumerate(pr.sahneler):
+            x, y = (i % sut) * kw, (i // sut) * (kh + lab)
+            o.paste(pr.kare(max(s["t0"], s["t1"] - .08)).resize((kw, kh), Image.LANCZOS), (x, y))
+            d.text((x + 8, y + kh + 8), f"{s['tip']} / {TIP_EN.get(s['tip'], '')}", font=f, fill=(235, 235, 235))
+        o.save(a.galeri, quality=86)
+    print(f"Sahne vitrini ({pr.stil.ad}, {len(pr.sahneler)} sahne): {a.galeri}")
+    return 0
+
+
+def secenekler(a):
+    """ayar.json'da seçilebilen her şeyi listeler; --muzik-dinle ile müzik havalarının örneğini üretir."""
+    from motor.altyazi import MODLAR
+    from motor.muzik import RUHLAR, uret
+    from motor.sahneler import ANIMASYONLAR
+    from motor.sahneler4 import GRAFIK_TURLERI
+    from motor.stil import LOGO_YERLERI
+    gruplar = [("animasyon", "Giriş animasyonu (stilinkini ezer)", ANIMASYONLAR),
+               ("altyazi_modu", "Altyazı vurgu modu (stilinkini ezer)", MODLAR),
+               ("muzik", "Müzik havası (\"stil\" = stilin seçtiği)", RUHLAR),
+               ("logo_yerleri", "Logo yerleşimi (liste; marka stillerinde)", LOGO_YERLERI),
+               ("grafik → tur", "Grafik çeşidi (grafik sahnesinde)", GRAFIK_TURLERI)]
+    for anahtar, baslik, d in gruplar:
+        print(f"\n{baslik}: ayar.json → \"{anahtar}\" ({len(d)})")
+        for k, v in d.items():
+            print(f"  {k:14} {v}")
+    if a.muzik_dinle:
+        parcalar = []
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, r in enumerate(x for x in RUHLAR if x != "yok"):
+                y = os.path.join(tmp, f"{i:02d}.wav")
+                uret(7, y, r)
+                parcalar.append(y)
+            liste = os.path.join(tmp, "l.txt")
+            with open(liste, "w") as fh:
+                for y in parcalar:
+                    fh.write(f"file '{y}'\n")
+            import subprocess
+            subprocess.run([ffmpeg_yolu(), "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", liste,
+                            "-c:a", "libmp3lame", "-b:a", "160k", a.muzik_dinle], check=True)
+        sira = [x for x in RUHLAR if x != "yok"]
+        print(f"\nMüzik örnekleri (her biri 7 sn, sırayla: {', '.join(sira)}): {a.muzik_dinle}")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="reels-machine")
     alt = p.add_subparsers(dest="komut", required=True)
@@ -567,10 +664,19 @@ def main():
     s.add_argument("proje")
     s.add_argument("--stil")
     s.add_argument("--isci", type=int)
+    s = alt.add_parser("ornek", help="örnek projeleri listele ya da kopyala")
+    s.add_argument("ad", nargs="?")
+    s.add_argument("hedef", nargs="?")
+    s = alt.add_parser("sahneler", help="sahne türleri; --galeri ile görsel vitrin")
+    s.add_argument("--galeri")
+    s.add_argument("--stil")
+    s = alt.add_parser("secenekler", help="animasyon, altyazı modu, müzik, logo yeri, grafik seçenekleri")
+    s.add_argument("--muzik-dinle", dest="muzik_dinle")
     a = p.parse_args()
     f = {"kontrol": kontrol, "stiller": stiller, "marka": marka, "seri-olustur": seri_olustur, "seriler": seriler,
          "seri-yeni": seri_yeni, "toplu-seslendir": toplu_seslendir, "toplu": toplu, "sesler": sesler, "yeni": yeni, "tahmini": tahmini,
-         "seslendir": seslendir, "ses-al": ses_al, "onizle": onizle, "uret": uret, "kapak": kapak, "qc": qc}[a.komut]
+         "seslendir": seslendir, "ses-al": ses_al, "onizle": onizle, "uret": uret, "kapak": kapak, "qc": qc,
+         "ornek": ornek, "sahneler": sahneler, "secenekler": secenekler}[a.komut]
     sys.exit(f(a))
 
 

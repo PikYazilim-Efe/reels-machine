@@ -53,7 +53,12 @@ def grafik(c, t, s):
         return
     d = c.d
     deger = lambda v, k: f"{_rakam_bicim(float(v) * k, ond)}{birim}"
-    if tur == "sutun":
+    from .sahneler4 import GRAFIK_EK, GRAFIK_TURLERI
+    if tur not in GRAFIK_TURLERI:
+        raise SystemExit(f"Bilinmeyen grafik türü: {tur}. Seçenekler: {', '.join(GRAFIK_TURLERI)}")
+    if tur in GRAFIK_EK:
+        GRAFIK_EK[tur](c, t, s, veri, ust, alt, deger, vurgu, mx, a, dy)
+    elif tur == "sutun":
         n = len(veri)
         alan_w = GEN - 40
         bw = min(170, alan_w / n * .62)
@@ -358,7 +363,7 @@ TURLER2 = {"grafik": grafik, "zaman_cizelgesi": zaman_cizelgesi, "telefon": tele
            "kod": kod, "soru": soru}
 
 ALANLAR2 = {
-    "grafik": "tur (sutun|yatay|cizgi), baslik, veriler: [{etiket, deger}], birim, ondalik, vurgu, kaynak",
+    "grafik": "tur (sutun|yatay|cizgi|alan|pasta|halka|lolipop|yigin|ilerleme|piktogram), baslik, veriler: [{etiket, deger}], birim, ondalik, vurgu, kaynak, maks (ilerleme), merkez + merkez_alt (halka)",
     "zaman_cizelgesi": "baslik, olaylar: [{etiket, metin, baslangic}]",
     "telefon": "dosya (ekran görüntüsü, isteğe bağlı), kaydir, bildirimler: [{baslik, metin, zaman, baslangic}]",
     "once_sonra": "once (dosya), sonra (dosya), gecis_baslangic, etiketler, alt",

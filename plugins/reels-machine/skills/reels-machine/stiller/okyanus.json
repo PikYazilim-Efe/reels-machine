@@ -1,0 +1,59 @@
+{
+ "ad": "Okyanus",
+ "ad_en": "Ocean",
+ "takma": [
+  "deniz",
+  "sea",
+  "dalga",
+  "waves",
+  "mavi"
+ ],
+ "aciklama": "Turkuazdan laciverte geçen zemin, altta katmanlı dalgalar, cam kartlar, bant altyazı.",
+ "uygun": "turizm, otel, sağlık, spa, su ürünleri, sakin bilgi videoları",
+ "renk": {
+  "zemin": "#0E7490",
+  "zemin2": "#082F49",
+  "metin": "#FFFFFF",
+  "vurgu": "#FDE68A",
+  "vurgu2": "#67E8F9",
+  "soluk": "#BAE6FD",
+  "kart": "#0B3954",
+  "kart_metin": "#FFFFFF",
+  "golge": "#022C43",
+  "cizgi": "#E0F2FE"
+ },
+ "font": {
+  "baslik": [
+   "nunito/Nunito-VF.ttf",
+   900
+  ],
+  "govde": [
+   "nunito/Nunito-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "nunito/Nunito-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "nunito/Nunito-VF.ttf",
+   900
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "dalga",
+ "kart": "cam",
+ "parilti": false,
+ "giris": "kay",
+ "altyazi": {
+  "boyut": 66,
+  "renk": "#FFFFFF",
+  "kontur": "#082F49",
+  "kontur_kalinlik": 0,
+  "vurgu_modu": "bant",
+  "vurgu_renk": "#FDE68A",
+  "kutu_metin": "#082F49",
+  "pasif": "#A5D8F0"
+ },
+ "muzik": "ambient"
+}

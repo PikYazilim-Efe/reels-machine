@@ -1,0 +1,59 @@
+{
+ "ad": "Teknik çizim",
+ "ad_en": "Blueprint",
+ "takma": [
+  "teknik",
+  "mimari",
+  "architecture",
+  "plan",
+  "şema"
+ ],
+ "aciklama": "Mavi teknik çizim kâğıdı, beyaz ızgara, ince çizgi kartlar, yazılar soldan açılarak gelir.",
+ "uygun": "mühendislik, mimarlık, yazılım, nasıl çalışır videoları, ürün tasarımı",
+ "renk": {
+  "zemin": "#0B3B8C",
+  "zemin2": "#0A2F6E",
+  "metin": "#FFFFFF",
+  "vurgu": "#FFD166",
+  "vurgu2": "#9FD3FF",
+  "soluk": "#B8CBEA",
+  "kart": "#0D47A1",
+  "kart_metin": "#FFFFFF",
+  "golge": "#06204D",
+  "cizgi": "#FFFFFF"
+ },
+ "font": {
+  "baslik": [
+   "spacegrotesk/SpaceGrotesk-VF.ttf",
+   700
+  ],
+  "govde": [
+   "jetbrainsmono/JetBrainsMono-VF.ttf",
+   500
+  ],
+  "altyazi": [
+   "spacegrotesk/SpaceGrotesk-VF.ttf",
+   700
+  ],
+  "rakam": [
+   "spacegrotesk/SpaceGrotesk-VF.ttf",
+   700
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "izgara",
+ "kart": "cizgi",
+ "parilti": false,
+ "giris": "silme",
+ "altyazi": {
+  "boyut": 62,
+  "renk": "#FFFFFF",
+  "kontur": "#0B3B8C",
+  "kontur_kalinlik": 6,
+  "vurgu_modu": "alt",
+  "vurgu_renk": "#FFD166",
+  "kutu_metin": "#0B3B8C",
+  "pasif": "#9DB3D9"
+ },
+ "muzik": "kurumsal"
+}

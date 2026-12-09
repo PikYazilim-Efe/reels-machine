@@ -1,0 +1,59 @@
+{
+ "sahneler": [
+  {
+   "tip": "baslik",
+   "ust": "Örnek ilan",
+   "metin": [
+    "Kadıköy'de",
+    "3+1 daire"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "rakam",
+   "baslangic": "Okula beş",
+   "deger": 5,
+   "son_ek": " dk",
+   "ust": "Okula yürüme",
+   "alt": "Metroya 10 dk"
+  },
+  {
+   "tip": "karsilastirma",
+   "baslangic": "Eski binalardan",
+   "sol": {
+    "baslik": "Eski bina",
+    "maddeler": [
+     "Asansör yok",
+     "Otopark yok"
+    ]
+   },
+   "sag": {
+    "baslik": "Bu daire",
+    "maddeler": [
+     "Asansör",
+     "Kapalı otopark",
+     "Yeni yapı"
+    ]
+   }
+  },
+  {
+   "tip": "takvim",
+   "baslangic": "Açık ev",
+   "gun": 13,
+   "ay": "Aralık",
+   "gun_adi": "Pazar",
+   "metin": "Açık ev günü",
+   "saat": "11.00"
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Randevu için",
+   "metin": [
+    "Randevu için",
+    "hemen ara"
+   ],
+   "buton": "Numara profilde"
+  }
+ ],
+ "aciklama": "Kadıköy'de satılık 3+1 daire\nOkula 5, metroya 10 dakika. Açık ev günü 13 Aralık Pazar saat 11.00.\nEv ararken en çok neye bakıyorsun?\n#kadıköy #satılıkdaire #emlak #istanbul"
+}

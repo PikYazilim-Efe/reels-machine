@@ -1,0 +1,59 @@
+{
+ "sahneler": [
+  {
+   "tip": "kinetik",
+   "metin": "Hangi paket sana uygun?",
+   "vurgu": [
+    "uygun?"
+   ]
+  },
+  {
+   "tip": "vs",
+   "baslangic": "Temel paket",
+   "sol": {
+    "ad": "Temel"
+   },
+   "sag": {
+    "ad": "Pro"
+   },
+   "olcutler": [
+    {
+     "etiket": "Kullanıcı",
+     "sol": 5,
+     "sag": 25,
+     "baslangic": "Temel paket"
+    },
+    {
+     "etiket": "Depolama (GB)",
+     "sol": 10,
+     "sag": 100,
+     "baslangic": "Pro paket"
+    }
+   ]
+  },
+  {
+   "tip": "rakam",
+   "baslangic": "Fiyat farkı",
+   "deger": 200,
+   "son_ek": " TL",
+   "ust": "Aylık fark",
+   "alt": "Pro ile Temel arasında"
+  },
+  {
+   "tip": "metin",
+   "baslangic": "Ekibin büyüyorsa",
+   "baslik": "Kısaca",
+   "metin": "Ekip büyüyorsa Pro, tek başınaysan Temel."
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Detaylar profildeki",
+   "metin": [
+    "Detaylar",
+    "profilde"
+   ],
+   "buton": "Bağlantı"
+  }
+ ],
+ "aciklama": "Temel mi Pro mu? Paket karşılaştırması\nTemel: 5 kullanıcı, 10 GB. Pro: 25 kullanıcı, 100 GB. Fark ayda 200 TL.\nEkibin kaç kişi?\n#yazılım #saas #girişim #verimlilik"
+}

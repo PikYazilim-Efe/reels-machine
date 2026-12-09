@@ -1,0 +1,260 @@
+{
+ "sahneler": [
+  {
+   "tip": "baslik",
+   "metin": [
+    "Sahne",
+    "vitrini"
+   ],
+   "vurgu": 1,
+   "ust": "reels-machine"
+  },
+  {
+   "tip": "metin",
+   "baslik": "Metin",
+   "metin": "Kısa bir açıklama kartı.",
+   "baslangic": "Metin kartı"
+  },
+  {
+   "tip": "rakam",
+   "deger": 1234,
+   "ust": "Rakam",
+   "alt": "sayarak gelir",
+   "baslangic": "Rakam sahnesi"
+  },
+  {
+   "tip": "madde",
+   "no": 1,
+   "metin": "Öne çıkan madde",
+   "baslangic": "Madde sahnesi"
+  },
+  {
+   "tip": "liste",
+   "baslik": "Liste",
+   "ogeler": [
+    "Birinci",
+    "İkinci",
+    "Üçüncü"
+   ],
+   "baslangic": "Liste sahnesi"
+  },
+  {
+   "tip": "karsilastirma",
+   "sol": {
+    "baslik": "Yanlış",
+    "maddeler": [
+     "Acele et"
+    ]
+   },
+   "sag": {
+    "baslik": "Doğru",
+    "maddeler": [
+     "Plan yap"
+    ]
+   },
+   "baslangic": "Karşılaştırma yanlışı"
+  },
+  {
+   "tip": "alinti",
+   "metin": "Az ama öz.",
+   "kaynak": "Örnek söz",
+   "baslangic": "Alıntı sahnesi"
+  },
+  {
+   "tip": "sohbet",
+   "isim": "Ayşe",
+   "mesajlar": [
+    {
+     "kim": "sol",
+     "metin": "Merhaba!"
+    },
+    {
+     "kim": "sag",
+     "metin": "Selam, nasılsın?"
+    }
+   ],
+   "baslangic": "Sohbet sahnesi"
+  },
+  {
+   "tip": "uyari",
+   "metin": "Dikkat",
+   "alt": "Uyarı sahnesi",
+   "baslangic": "Uyarı sahnesi"
+  },
+  {
+   "tip": "resim",
+   "dosya": "foto1.jpg",
+   "alt": "Kendi fotoğrafın",
+   "baslangic": "Resim sahnesi"
+  },
+  {
+   "tip": "grafik",
+   "tur": "sutun",
+   "baslik": "Grafik",
+   "veriler": [
+    {
+     "etiket": "A",
+     "deger": 3
+    },
+    {
+     "etiket": "B",
+     "deger": 5
+    },
+    {
+     "etiket": "C",
+     "deger": 8
+    }
+   ],
+   "kaynak": "Örnek veri",
+   "baslangic": "Grafik sahnesi"
+  },
+  {
+   "tip": "zaman_cizelgesi",
+   "baslik": "Zaman çizelgesi",
+   "olaylar": [
+    {
+     "etiket": "2020",
+     "metin": "Başlangıç"
+    },
+    {
+     "etiket": "2024",
+     "metin": "Büyüme"
+    }
+   ],
+   "baslangic": "Zaman çizelgesi"
+  },
+  {
+   "tip": "telefon",
+   "bildirimler": [
+    {
+     "baslik": "Mesaj",
+     "metin": "Yeni bir bildirimin var",
+     "zaman": "şimdi"
+    }
+   ],
+   "baslangic": "Telefon sahnesi"
+  },
+  {
+   "tip": "once_sonra",
+   "once": "foto1.jpg",
+   "sonra": "foto2.jpg",
+   "gecis_baslangic": "iki fotoğrafı",
+   "baslangic": "Önce ve"
+  },
+  {
+   "tip": "kod",
+   "kod": "def merhaba():\n    print('Merhaba!')",
+   "dil": "python",
+   "baslik": "Kod",
+   "baslangic": "Kod sahnesi"
+  },
+  {
+   "tip": "soru",
+   "soru": "İki artı iki kaç?",
+   "secenekler": [
+    "3",
+    "4",
+    "5"
+   ],
+   "dogru": 1,
+   "cevap_baslangic": "cevabı açar",
+   "baslangic": "Test sorusu"
+  },
+  {
+   "tip": "kinetik",
+   "metin": "Kelimeler söylendiği anda ekrana çarpar.",
+   "vurgu": [
+    "çarpar."
+   ],
+   "baslangic": "Kelimeler söylendiği"
+  },
+  {
+   "tip": "sira",
+   "baslik": "Sıralama",
+   "ogeler": [
+    {
+     "metin": "Üçüncü"
+    },
+    {
+     "metin": "İkinci"
+    },
+    {
+     "metin": "Birinci"
+    }
+   ],
+   "baslangic": "Sıralama sahnesi"
+  },
+  {
+   "tip": "mit_gercek",
+   "mit": "Yaygın ama yanlış bir inanış.",
+   "gercek": "Doğrusu bu",
+   "gecis_baslangic": "yanlışı damgalar",
+   "baslangic": "Mit ve"
+  },
+  {
+   "tip": "yuzde",
+   "deger": 68,
+   "ust": "Yüzde",
+   "alt": "örnek değer",
+   "baslangic": "Yüzde halkası"
+  },
+  {
+   "tip": "yorum",
+   "kullanici": "takipci",
+   "tarih": "2 sa",
+   "metin": "Bunu nasıl yaptınız?",
+   "begeni": 120,
+   "cevap": "Hemen anlatıyoruz",
+   "cevap_baslangic": "cevap verir",
+   "baslangic": "Yorum sahnesi"
+  },
+  {
+   "tip": "vs",
+   "sol": {
+    "ad": "A"
+   },
+   "sag": {
+    "ad": "B"
+   },
+   "olcutler": [
+    {
+     "etiket": "Hız",
+     "sol": 7,
+     "sag": 5
+    },
+    {
+     "etiket": "Fiyat",
+     "sol": 4,
+     "sag": 8
+    }
+   ],
+   "baslangic": "Kapışma sahnesi"
+  },
+  {
+   "tip": "fiyat",
+   "urun": "Örnek ürün",
+   "eski": 100,
+   "yeni": 80,
+   "rozet": "%20 indirim",
+   "baslangic": "Fiyat sahnesi"
+  },
+  {
+   "tip": "takvim",
+   "gun": 20,
+   "ay": "Aralık",
+   "gun_adi": "Pazar",
+   "metin": "Etkinlik günü",
+   "saat": "14.00",
+   "baslangic": "Takvim sahnesi"
+  },
+  {
+   "tip": "kapanis",
+   "metin": [
+    "Takip et"
+   ],
+   "buton": "Takip et",
+   "baslangic": "Kapanış sahnesi"
+  }
+ ],
+ "aciklama": "Sahne vitrini (örnek)."
+}

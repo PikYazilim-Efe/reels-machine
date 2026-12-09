@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 
 from . import muzik, seri as seri_mod, zaman
 from .altyazi import Altyazi
-from .ortak import FPS, H, W, cl, rgba
+from .ortak import FPS, H, W, cl, eo, rgba
 from .ortak import ffmpeg_yolu, medya_bilgi
 from .sahneler import ALANLAR as _AL1, TURLER as _TU1, Tuval
 from .sahneler2 import ALANLAR2, ALT_LISTE, DOSYA_ALANI, TURLER2, ZORUNLU2
@@ -91,6 +91,21 @@ class Proje:
         self.toplam = round(self.kelimeler[-1]["end"] + float(self.ayar.get("son_bekleme", 1.0)), 3)
         self.sahneler = self._coz()
         self.altyazi = Altyazi(self.stil, self.kelimeler) if self.ayar.get("altyazi", True) else None
+        if self.altyazi and self.ayar.get("altyazi_modu"):
+            from .altyazi import MODLAR
+            if self.ayar["altyazi_modu"] not in MODLAR:
+                raise SystemExit(f"Bilinmeyen altyazi_modu: {self.ayar['altyazi_modu']}. Seçenekler: {', '.join(MODLAR)}")
+            self.altyazi.mod = self.ayar["altyazi_modu"]
+        from .sahneler import ANIMASYONLAR
+        self.anim = self.ayar.get("animasyon")
+        if self.anim and self.anim not in ANIMASYONLAR:
+            raise SystemExit(f"Bilinmeyen animasyon: {self.anim}. Seçenekler: {', '.join(ANIMASYONLAR)}")
+        if self.ayar.get("logo_yerleri") is not None:
+            from .stil import LOGO_YERLERI
+            yanlis = [x for x in self.ayar["logo_yerleri"] if x not in LOGO_YERLERI]
+            if yanlis:
+                raise SystemExit(f"Bilinmeyen logo yeri: {', '.join(yanlis)}. Seçenekler: {', '.join(LOGO_YERLERI)}")
+            self.stil.logo_yerleri = set(self.ayar["logo_yerleri"])
 
     def yol(self, *p):
         return os.path.join(self.k, *p)
@@ -209,18 +224,45 @@ class Proje:
         s = self.sahneler[i]
         c = Tuval(self.stil, self.stil.zemin())
         c.ilk = i == 0
+        c.anim = self.anim
+        if "damga" in self.stil.logo_yerleri:  # ortada çok soluk büyük logo, içeriğin arkasında
+            self.stil.logo_koy(c, W / 2, 830, 420, .06, etiket="damga")
         TURLER[s["tip"]](c, t, s)
         if i == 0 and self.seri and self.seri.get("rozet", True):
             self._rozet(c)
         if self.altyazi and s.get("altyazi", True):
             self.altyazi.ciz(c, t)
-        if "filigran" in self.stil.logo_yerleri and s["tip"] != "kapanis":
-            self.stil.logo_koy(c, 0, 296, 52, .85, etiket="filigran", sol=84)
+        self._logolar(c, t, i, s)
         if not self.gercek_ses and self.kaynak != "galeri":
             f = self.stil.F("govde", 30)
             c.d.text((W / 2, 150), "ÖNİZLEME · tahmini zamanlama · ses yok", font=f,
                      fill=rgba(self.stil.r["soluk"], .9), anchor="mm")
         return (c.im, c.log) if log else c.im
+
+    def _logolar(self, c, t, i, s):
+        """Kapanış ve kapak dışındaki logo yerleşimleri (Stil.LOGO_YERLERI)."""
+        st, yer = self.stil, self.stil.logo_yerleri
+        if st.logo is None or not yer:
+            return
+        if s["tip"] != "kapanis":
+            if "filigran" in yer:
+                st.logo_koy(c, 0, 296, 52, .85, etiket="filigran", sol=84)
+            if "filigran_orta" in yer:
+                st.logo_koy(c, W / 2, 296, 52, .85, etiket="filigran")
+            if "filigran_sag" in yer:
+                h = 52
+                w = st.logo.width * h / st.logo.height
+                st.logo_koy(c, 0, 296, h, .85, etiket="filigran", sol=int(940 - min(w, 600)))
+            if "filigran_alt" in yer:
+                st.logo_koy(c, W / 2, 1468, 44, .8, etiket="filigran")
+        if "ilk_sahne" in yer and i == 0:
+            st.logo_koy(c, W / 2, 296, 64, 1.0, etiket="logo")
+        if "son" in yer and t > self.toplam - 1.6:
+            st.logo_koy(c, W / 2, 296, 64, cl((t - (self.toplam - 1.6)) / .3), etiket="logo")
+        if "gecis" in yer and i > 0 and s["tip"] != "kapanis":
+            k = (t - s["t0"]) / .5
+            if 0 <= k <= 1:
+                st.logo_koy(c, W / 2, 296, 64 * (.7 + .3 * eo(min(1, k * 2))), 1 - max(0, k - .6) / .4, etiket="logo")
 
     def _rozet(self, c):
         st = self.stil

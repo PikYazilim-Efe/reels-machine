@@ -51,3 +51,12 @@ Bu motoru yazarken ve ondan önce yüzlerce kısa video üretirken çarptığım
 
 - **Bağlayıcıdan kelime zamanları:** ElevenLabs bağlayıcısının çalışma durumu yanıtı, üretilen sesin kelime zamanlarını (`words`) da veriyor. Bu varsa ayrı bir yazıya çevirme çalıştırma; ek kredi harcanmaz. İlk gerçek testte (30 sn, 376 kredi) eşleşme %100 çıktı.
 - **Rakam sahnesi:** Uzun rakamlar ("25 milyon dolar") küçülürken `ust` etiketi eskiden yerinde kalıp rakamın üstüne biniyordu; artık rakamın boyuna göre yerleşiyor. Geniş yazı tiplerinde (Press Start 2P) rakam 44 px'e kadar küçülebiliyor.
+
+## v1.1: seçenekler 10'a, stiller 20'ye (Aralık 2026)
+- **Animasyonlar** `Tuval.efekt()` içinde: ölçek, saydamlık, dx/dy, dönüş, soldan açılma (kırpma) ve bulanıklık. Doğrudan çizilen şekiller (üçgen, halka) yalnızca ölçek/saydamlık/dy alır; bu kasıtlı, yoksa sahne kodlarının hepsi değişirdi.
+- **Bokeh zemini**: saydam katmanı bulanıklaştırmadan önce `RGBa` (önceden çarpılmış) moduna çevir; yoksa dairelerin çevresinde koyu halka kalır.
+- **Konfeti** içerik ve altyazı alanına hiç düşmez; düşerse yazı okunmaz.
+- **Kontrast denetimi** eklenince 3 yerleşik stilin (brutal, cizgiroman, pastel) vurgu rengi 3:1'in altında çıktı; ton korunarak koyulaştırıldı.
+- **Hashtag**: açıklama üretilirken 5'ten fazlası zaten kesiliyor; kalite kontrolü kullanıcının yazdığı ham metne bakar ki kesildiğinden haberi olsun.
+- **Grafik göstergeleri** (pasta, halka, yığın, piktogram): grafik boyutu, gösterge satırları ve kaynak satırı sığacak şekilde hesaplanır; sabit boyut altyazıyla çakışıyordu.
+- **Örneklerde tarih**: gün adını elle yazma, hesapla (13 Aralık 2026 Pazar, 19 Aralık 2026 Cumartesi gibi).

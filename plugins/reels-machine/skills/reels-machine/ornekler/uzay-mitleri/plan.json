@@ -1,0 +1,62 @@
+{
+ "sahneler": [
+  {
+   "tip": "kinetik",
+   "metin": "Çin Seddi uzaydan çıplak gözle görünür mü?",
+   "vurgu": [
+    "görünür"
+   ]
+  },
+  {
+   "tip": "mit_gercek",
+   "baslangic": "Yıllardır anlatılan",
+   "mit": "Çin Seddi uzaydan çıplak gözle görünür.",
+   "gercek": "Yörüngeden genelde görünmüyor",
+   "gecis_baslangic": "NASA'ya göre"
+  },
+  {
+   "tip": "baslik",
+   "baslangic": "Ay'dan ise",
+   "metin": [
+    "Ay'dan ise",
+    "hiç görünmüyor"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "liste",
+   "baslangic": "Çünkü duvar",
+   "baslik": "Neden?",
+   "ogeler": [
+    {
+     "metin": "Çok dar",
+     "baslangic": "Çünkü duvar"
+    },
+    {
+     "metin": "Rengi çevresine benziyor",
+     "baslangic": "rengi çevresine"
+    }
+   ]
+  },
+  {
+   "tip": "baslik",
+   "baslangic": "İlk doğrulanmış",
+   "ust": "2004",
+   "metin": [
+    "Zum objektifle",
+    "ilk fotoğraf"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Bunu bilen",
+   "metin": [
+    "Bilen arkadaşını",
+    "etiketle"
+   ],
+   "buton": "Etiketle"
+  }
+ ],
+ "aciklama": "Çin Seddi uzaydan görünür mü?\nNASA'ya göre alçak yörüngeden çıplak gözle genelde görünmüyor, Ay'dan hiç görünmüyor. Kaynak: NASA.\nSen de buna inanıyor muydun?\n#uzay #nasa #çinseddi #bilim"
+}
