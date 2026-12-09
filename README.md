@@ -1,4 +1,11 @@
-# reels-machine 🎬 (Claude Skill)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-koyu.svg">
+    <img src="assets/logo/logo.svg" alt="reels machine" width="420">
+  </picture>
+</p>
+
+# reels-machine (Claude Skill)
 
 **Claude'a konuyu yaz, Türkçe altyazılı, seslendirmeli, müzikli Reels'i hazır MP4 olarak al.**
 
