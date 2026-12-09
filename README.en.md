@@ -37,7 +37,7 @@
   <br><sub>One engine, seven styles, each with its own scene transition. (The GIF is silent; the videos have voiceover and music.)</sub>
 </p>
 
-> **Language note:** reels-machine is built for Turkish first: Turkish voiceover, Turkish captions with correct İ/ı casing, Turkish-ready fonts and Turkish platform rules. Every style and scene also has an English name, and the commands work in English, but the default content and examples are Turkish.
+> **Language note:** reels-machine is built for Turkish first: Turkish voiceover, Turkish captions with correct İ/ı casing, Turkish-ready fonts and Turkish platform rules. Every style and scene type also has an English name you can use, and you can talk to Claude in English, but the terminal commands, default content and examples are Turkish.
 
 ---
 
