@@ -1,0 +1,68 @@
+{
+ "sahneler": [
+  {
+   "tip": "kinetik",
+   "metin": "Yaz tatilini şimdiden planla.",
+   "vurgu": [
+    "şimdiden"
+   ]
+  },
+  {
+   "tip": "baslik",
+   "baslangic": "Örnek Otel'de",
+   "ust": "Örnek Otel",
+   "metin": [
+    "Erken",
+    "rezervasyon"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "fiyat",
+   "baslangic": "Gecelik dört",
+   "urun": "Gecelik oda",
+   "eski": 4000,
+   "yeni": 3200,
+   "rozet": "%20 indirim",
+   "alt": "Erken rezervasyona özel"
+  },
+  {
+   "tip": "takvim",
+   "baslangic": "Bu fiyat",
+   "gun": 31,
+   "ay": "Ocak",
+   "yil": 2027,
+   "gun_adi": "Pazar",
+   "metin": "Son gün"
+  },
+  {
+   "tip": "liste",
+   "baslangic": "Fiyata dahil",
+   "baslik": "Dahil olanlar",
+   "ogeler": [
+    {
+     "metin": "Kahvaltı",
+     "baslangic": "kahvaltı"
+    },
+    {
+     "metin": "Havuz",
+     "baslangic": "havuz ve"
+    },
+    {
+     "metin": "Plaj servisi",
+     "baslangic": "plaj servisi"
+    }
+   ]
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Yerini ayırtmak",
+   "metin": [
+    "Yerini",
+    "ayırt"
+   ],
+   "buton": "Bağlantı profilde"
+  }
+ ],
+ "aciklama": "Erken rezervasyon başladı\nÖrnek Otel'de gecelik oda 3.200 TL; fiyat 31 Ocak'a kadar geçerli. Kahvaltı, havuz ve plaj servisi dahil.\nBu yaz nereye gidiyorsun?\n#erkenrezervasyon #otel #tatil #yaztatili"
+}

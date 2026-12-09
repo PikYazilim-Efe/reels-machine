@@ -1,0 +1,51 @@
+{
+ "sahneler": [
+  {
+   "tip": "kinetik",
+   "metin": "İngilizcede en çok karıştırılan üç kelime çifti.",
+   "vurgu": [
+    "karıştırılan"
+   ]
+  },
+  {
+   "tip": "sira",
+   "baslangic": "Üçüncü sırada",
+   "baslik": "En çok karıştırılanlar",
+   "ogeler": [
+    {
+     "metin": "lose: kaybetmek / loose: gevşek",
+     "baslangic": "Üçüncü sırada"
+    },
+    {
+     "metin": "advice: isim / advise: fiil",
+     "baslangic": "İkinci sırada"
+    },
+    {
+     "metin": "affect: fiil / effect: isim",
+     "baslangic": "Birinci sırada"
+    }
+   ]
+  },
+  {
+   "tip": "soru",
+   "baslangic": "Peki şu",
+   "soru": "The weather will ___ our plans.",
+   "secenekler": [
+    "affect",
+    "effect"
+   ],
+   "dogru": 0,
+   "cevap_baslangic": "Cevap affect"
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Kaydet, sonra",
+   "metin": [
+    "Kaydet,",
+    "tekrar bak"
+   ],
+   "buton": "Kaydet"
+  }
+ ],
+ "aciklama": "İngilizcede en çok karıştırılan kelimeler\nlose/loose, advice/advise ve affect/effect farkı 30 saniyede.\nSen en çok hangisini karıştırıyorsun?\n#ingilizce #ingilizceöğren #kelime #dilöğrenme"
+}

@@ -1,0 +1,10 @@
+{
+ "stil": "parti",
+ "ses": {
+  "voice_id": "",
+  "model_id": "eleven_multilingual_v2"
+ },
+ "hiz": 1.0,
+ "muzik": "stil",
+ "altyazi": true
+}

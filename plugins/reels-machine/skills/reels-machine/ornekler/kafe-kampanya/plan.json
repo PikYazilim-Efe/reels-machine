@@ -1,0 +1,56 @@
+{
+ "sahneler": [
+  {
+   "tip": "kinetik",
+   "metin": "Bu hafta sonu kahve bizden!",
+   "vurgu": [
+    "bizden!"
+   ]
+  },
+  {
+   "tip": "baslik",
+   "baslangic": "Örnek Kafe'de",
+   "ust": "Örnek Kafe",
+   "metin": [
+    "İkinci kahve",
+    "yarı fiyatına"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "fiyat",
+   "baslangic": "Filtre kahve",
+   "urun": "Filtre kahve",
+   "eski": 120,
+   "yeni": 90,
+   "rozet": "%25 indirim",
+   "alt": "Sadece hafta sonu"
+  },
+  {
+   "tip": "takvim",
+   "baslangic": "Kampanya on dokuz",
+   "gun": 19,
+   "ay": "Aralık",
+   "gun_adi": "Cumartesi",
+   "metin": "Son gün"
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Konum profilde",
+   "metin": [
+    "Arkadaşını",
+    "etiketle"
+   ],
+   "buton": "Konum profilde"
+  }
+ ],
+ "aciklama": "Hafta sonu kahve kampanyası\nÖrnek Kafe'de ikinci kahve yarı fiyatına, filtre kahve 90 TL. Kampanya Cumartesi bitiyor.\nBu hafta sonu kiminle geliyorsun?\n#kahve #kafe #kampanya #haftasonu",
+ "kapak": {
+  "ust": "Hafta sonu",
+  "metin": [
+   "Kahve",
+   "bizden"
+  ],
+  "vurgu": 1
+ }
+}

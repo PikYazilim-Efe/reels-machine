@@ -8,15 +8,17 @@ Claude konuyu araştırır, senaryoyu yazar, senin ElevenLabs hesabınla seslend
 
 ## Neden?
 - **Tek cümleyle başla:** "Deepfake dolandırıcılığı hakkında 40 saniyelik Reels yap." Gerisini Claude yapar, her kritik adımda senin onayını alır.
-- **15 stil, Türkçe ve İngilizce adlarıyla:** Minimal, Neon, Brutal (Brutalist), Gazete (Newspaper), Pastel, Sinema (Cinema), Kurumsal (Corporate), Kara tahta (Chalkboard), Çizgi roman (Comic), Retro 80'ler (Retro 80s), Defter (Notebook), Aurora, Piksel (Pixel), Lüks (Luxury), Haber (News). Stil değiştirmek ücretsizdir; video yeniden çizilir, ses aynı kalır.
-- **25 sahne türü:** kelime kelime çarpan kinetik yazı, "en iyi 5" geri sayımı, mit/gerçek damgası, VS kapışması, indirimli fiyat etiketi, takvim duyurusu, takipçi yorumuna cevap, grafik, test sorusu, telefon bildirimleri, önce/sonra, kod yazımı…
+- **20 stil, Türkçe ve İngilizce adlarıyla:** Minimal, Neon, Brutal (Brutalist), Gazete (Newspaper), Pastel, Sinema (Cinema), Kurumsal (Corporate), Kara tahta (Chalkboard), Çizgi roman (Comic), Retro 80'ler (Retro 80s), Defter (Notebook), Aurora, Piksel (Pixel), Lüks (Luxury), Haber (News), Uzay (Space), Parti (Party), Teknik çizim (Blueprint), Okyanus (Ocean), Şehir ışıkları (City Lights). Stil değiştirmek ücretsizdir; video yeniden çizilir, ses aynı kalır.
+- **25 sahne türü:** kelime kelime çarpan kinetik yazı, "en iyi 5" geri sayımı, mit/gerçek damgası, VS kapışması, indirimli fiyat etiketi, takvim duyurusu, takipçi yorumuna cevap, 10 çeşit grafik, test sorusu, telefon bildirimleri, önce/sonra, kod yazımı…
+- **Her şey seçilebilir:** 10 giriş animasyonu, 10 altyazı modu, telifsiz 10 müzik havası, 10 logo yerleşimi; her biri stilden bağımsız açılıp kapatılabilir.
+- **10 hazır örnek:** kafe kampanyası, emlak ilanı, otel erken rezervasyon, İngilizce kelimeler, aylık rapor… Kopyala, kendi bilginle değiştir.
 - **Marka kiti:** Logonu ver; renkler ve yazı tipleriyle sana özel stil kurulsun, logon her videoda olsun.
 - **Seriler ve toplu üretim:** "Pazartesi İpucu #1, #2, #3…" formatını bir kez kur; haftanın bütün videolarını tek onayla üret.
 - **Gerçek kelime senkronu:** Her kelime konuşulduğu anda yanar, sahneler doğru kelimede değişir. Zamanlar senin senaryona hizalanır, yazım bozulmaz.
 - **Anahtarla uğraşma:** ElevenLabs'i Claude'a bağla, gerisini Claude yapsın. Kendi sesinle de olur.
 - **Türkçe'ye göre yapıldı:** İ/ı dönüşümleri, Türkçe harfleri tam destekleyen yazı tipleri, Türkçe kelime eşleştirme.
 - **Paran boşa gitmez:** Önce kredisiz önizleme; seslendirme yalnızca sen onaylayınca yapılır, aynı metin ikinci kez ücretlendirilmez.
-- **Platform kurallarını bilir:** Arayüzün kapladığı alanlara yazı koymaz, kancayı ilk karede gösterir, 6 saniyeden uzun durağan sahneyi uyarır, sesi -14 LUFS'a ayarlar.
+- **Platform kurallarını bilir:** 20 noktalı kalite kontrolü arayüzün kapladığı alanlara yazı koymaz, kancayı ilk karede gösterir, okunmayan renkleri, çok hızlı konuşmayı, fazla hashtag'i ve uzun ekran yazısını yakalar, sesi -14 LUFS'a ayarlar.
 
 ## Nasıl çalışır?
 ```
@@ -83,7 +85,7 @@ Komutla başlat; stili ve konuyu aynı satırda verebilirsin:
 /reels-machine luxury yılbaşı koleksiyonu     ← İngilizce stil adı da olur
 /reels-machine çizgi roman kampanya duyurusu
 /reels-machine kara tahta İngilizcede en çok karıştırılan 5 kelime
-/reels-machine stiller        ← 15 stilin galerisini gösterir
+/reels-machine stiller        ← 20 stilin galerisini gösterir
 ```
 Komutun adı kurulum yoluna göre değişir: elle kurulumda `/reels-machine`, eklenti olarak kurulumda `/reels-machine:reels-machine`; Claude uygulamasında `/reels` yazınca listede çıkar. Komut kullanmadan "bu konuyu Reels'e çevir" demen de yeter; Claude skili kendisi açar ve stili sana sorar.
 
@@ -125,8 +127,26 @@ Hazır örnekler: [`ornekler/`](plugins/reels-machine/skills/reels-machine/ornek
 | `piksel` · Pixel | Izgara zemin, 8-bit yazı, basamaklı kartlar | oyun, e-spor, yazılım |
 | `luks` · Luxury | Siyah zemin, altın çerçeve, serif başlıklar | kuyumcu, otel, butik, güzellik |
 | `haber` · News | Lacivert zemin, kırmızı bantlar, sıkışık başlıklar | gündem, duyuru, uyarı |
+| `uzay` · Space | Yıldızlı gökyüzü, mor bulutsu, neon ışıklı kartlar | bilim, astronomi, yapay zekâ |
+| `parti` · Party | Mor zemin, konfeti, yukarıdan düşen başlıklar, zıplayan altyazı | kampanya, açılış, çekiliş, kutlama |
+| `blueprint` · Teknik çizim | Mavi teknik çizim kâğıdı, beyaz ızgara, soldan açılan yazılar | mühendislik, mimarlık, yazılım |
+| `okyanus` · Ocean | Turkuaz–lacivert geçiş, katmanlı dalgalar, bant altyazı | turizm, otel, spa, sağlık |
+| `sehir` · City Lights | Gece şehri ışıkları (bokeh), ışıklı kartlar, büyüyen altyazı | gece hayatı, restoran, etkinlik, moda |
 
 Kendi stilini eklemek: [`stiller/STIL_EKLE.md`](plugins/reels-machine/skills/reels-machine/stiller/STIL_EKLE.md).
+
+## Seçenekler
+Stilin hazır seçimlerini `ayar.json`'da tek satırla değiştirebilirsin (ya da Claude'a "altyazı tek kelime olsun, müzik sinematik olsun" demen yeter). Hepsini açıklamalarıyla görmek için: `reels.py secenekler`.
+
+| Ayar | Sayı | Seçenekler |
+|---|---|---|
+| `animasyon` | 10 | `pop` zıplar · `kay` aşağıdan kayar · `dus` yukarıdan düşer · `sol` · `sag` · `buyu` · `kucul` · `don` döner · `silme` soldan açılır · `bulanik` bulanıktan netleşir |
+| `altyazi_modu` | 10 | `renk` · `kutu` · `alt` altı çizili · `buyut` · `zipla` · `golge` · `cerceve` · `tek` tek kelime büyük · `bant` · `fosfor` fosforlu kalem |
+| `muzik` | 10 + yok | `lofi` · `enerjik` · `gerilim` · `duygusal` · `kurumsal` · `eglenceli` · `ambient` · `hiphop` · `elektronik` · `sinematik`. Hepsi kodla üretilir, telifsizdir. Dinlemek için: `reels.py secenekler --muzik-dinle muzikler.mp3` |
+| `logo_yerleri` | 10 | `kapanis` · `kapak` · `filigran` (sol üst) · `filigran_orta` · `filigran_sag` · `filigran_alt` · `ilk_sahne` · `son` · `gecis` · `damga` (ortada soluk) |
+| grafik `tur` | 10 | `sutun` · `yatay` · `cizgi` · `alan` · `pasta` · `halka` · `lolipop` · `yigin` · `ilerleme` · `piktogram` |
+
+Görsel kimlik tarafında 20 zemin deseni, 10 kart tasarımı ve Türkçe harfleri tam destekleyen 21 açık lisanslı yazı tipi ailesi var.
 
 ## Seriler ve toplu üretim
 "Her pazartesi bir ipucu" gibi bir formatı bir kez tanımla: stil, ses, açılış rozeti ("Pazartesi İpucu #7"), sabit kapanış, kapak ve açıklama şablonu, hashtag'ler. Sonra haftanın bütün bölümlerini tek seferde üret:
@@ -159,7 +179,7 @@ Planda `tip` alanına Türkçe ya da İngilizce adı yazabilirsin.
 | `rakam` / `number` | Sıfırdan sayarak artan sayı ("%73") |
 | `madde` / `item`, `liste` / `list` | "1 numara…", tek tek eklenen maddeler |
 | `karsilastirma` / `compare` | ✗ yanlış / ✓ doğru iki sütun |
-| `grafik` / `chart` | Sütun, yatay çubuk ya da çizgi grafik, büyüyerek çizilir |
+| `grafik` / `chart` | 10 çeşit: sütun, yatay, çizgi, alan, pasta, halka, lolipop, yığın, ilerleme, piktogram; büyüyerek çizilir |
 | `zaman_cizelgesi` / `timeline` | Tarihçe ya da adım adım süreç |
 | `soru` / `quiz` | Test sorusu: seçenekler, 3-2-1 geri sayım, doğru cevap |
 | `sohbet` / `chat` | Markasız mesajlaşma ekranı ("yazıyor…" balonu dahil) |
@@ -176,9 +196,11 @@ Planda `tip` alanına Türkçe ya da İngilizce adı yazabilirsin.
 | `fiyat` / `price` | Ürün fotoğrafı, üstü çizilen eski fiyat, yeni fiyat, dönen indirim rozeti |
 | `takvim` / `calendar` | Takvim yaprağı ile tarih duyurusu (etkinlik, açılış, kampanya bitişi) |
 
-![Sahne türleri](assets/yeni-sahneler.jpg)
+Hepsinin bir arada görüntüsü (`reels.py sahneler --galeri vitrin.jpg` ile istediğin stilde üretebilirsin):
 
-![Yeni sahne türleri: kinetik, sıralama, mit/gerçek, yüzde, yorum, VS, fiyat, takvim](assets/sahneler-3.jpg)
+![25 sahne türü](assets/sahne-vitrini.jpg)
+
+![10 grafik çeşidi](assets/grafikler.jpg)
 
 ## Kurallar
 - Gerçek bir kişinin sesini taklit etmek, gerçek kişiyi konuşuyormuş gibi göstermek ve sahte haber videosu üretmek yasak; skill bunu yapmaz.

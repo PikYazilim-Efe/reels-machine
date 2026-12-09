@@ -1,0 +1,60 @@
+{
+ "ad": "Parti",
+ "ad_en": "Party",
+ "takma": [
+  "konfeti",
+  "confetti",
+  "kutlama",
+  "celebration",
+  "doğum günü"
+ ],
+ "aciklama": "Mor zemin, renkli konfetiler, yuvarlak kalın yazılar. Yukarıdan düşen başlıklar, zıplayan altyazı.",
+ "uygun": "kampanya, çekiliş, açılış, doğum günü, eğlence mekânı, kutlama",
+ "renk": {
+  "zemin": "#3A0CA3",
+  "zemin2": "#7209B7",
+  "metin": "#FFFFFF",
+  "vurgu": "#FFD60A",
+  "vurgu2": "#F72585",
+  "soluk": "#CDB8F5",
+  "kart": "#4C1DB8",
+  "kart_metin": "#FFFFFF",
+  "golge": "#1B0650",
+  "cizgi": "#4CC9F0",
+  "iyi": "#4ADE80"
+ },
+ "font": {
+  "baslik": [
+   "baloo2/Baloo2-VF.ttf",
+   800
+  ],
+  "govde": [
+   "rubik/Rubik-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "baloo2/Baloo2-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "baloo2/Baloo2-VF.ttf",
+   800
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "konfeti",
+ "kart": "yumusak",
+ "parilti": false,
+ "giris": "dus",
+ "altyazi": {
+  "boyut": 72,
+  "renk": "#FFFFFF",
+  "kontur": "#1B0650",
+  "kontur_kalinlik": 8,
+  "vurgu_modu": "zipla",
+  "vurgu_renk": "#FFD60A",
+  "kutu_metin": "#1B0650",
+  "pasif": "#B9A6E8"
+ },
+ "muzik": "eglenceli"
+}

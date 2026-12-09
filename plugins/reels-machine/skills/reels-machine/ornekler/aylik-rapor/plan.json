@@ -1,0 +1,87 @@
+{
+ "sahneler": [
+  {
+   "tip": "kinetik",
+   "metin": "Bu ay hesabımız nasıl gitti?",
+   "vurgu": [
+    "gitti?"
+   ]
+  },
+  {
+   "tip": "grafik",
+   "baslangic": "Yeni takipçilerin",
+   "tur": "halka",
+   "baslik": "Yeni takipçiler",
+   "veriler": [
+    {
+     "etiket": "Reels",
+     "deger": 60
+    },
+    {
+     "etiket": "Gönderi",
+     "deger": 25
+    },
+    {
+     "etiket": "Hikâye",
+     "deger": 15
+    }
+   ],
+   "merkez": "%60",
+   "merkez_alt": "Reels",
+   "kaynak": "Örnek veri (kendi verinle değiştir)"
+  },
+  {
+   "tip": "grafik",
+   "baslangic": "Hedeflerin çoğuna",
+   "tur": "ilerleme",
+   "baslik": "Hedefler",
+   "veriler": [
+    {
+     "etiket": "Paylaşım",
+     "deger": 90
+    },
+    {
+     "etiket": "Etkileşim",
+     "deger": 70
+    }
+   ],
+   "kaynak": "Örnek veri"
+  },
+  {
+   "tip": "grafik",
+   "baslangic": "Her yüz",
+   "tur": "piktogram",
+   "baslik": "100 izleyiciden",
+   "veriler": [
+    {
+     "etiket": "Profile uğrayan",
+     "deger": 12
+    },
+    {
+     "etiket": "Uğramayan",
+     "deger": 88
+    }
+   ],
+   "kaynak": "Örnek veri"
+  },
+  {
+   "tip": "baslik",
+   "baslangic": "Gelecek ay",
+   "metin": [
+    "Gelecek ay",
+    "daha çok Reels"
+   ],
+   "vurgu": 1
+  },
+  {
+   "tip": "kapanis",
+   "baslangic": "Sen hangi",
+   "metin": [
+    "Hangi içeriği",
+    "istersin?"
+   ],
+   "buton": "Yorumlara yaz"
+  }
+ ],
+ "aciklama": "Aylık hesap raporu\nYeni takipçilerin çoğu Reels'ten geldi; hedeflerin çoğuna ulaştık.\nGelecek ay ne görmek istersin?\n#sosyalmedya #instagram #reels #rapor"
+}

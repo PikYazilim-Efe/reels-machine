@@ -1,0 +1,59 @@
+{
+ "ad": "Uzay",
+ "ad_en": "Space",
+ "takma": [
+  "space",
+  "galaksi",
+  "galaxy",
+  "kozmik",
+  "cosmic"
+ ],
+ "aciklama": "Yıldızlı koyu gökyüzü, mor bulutsu, neon ışıklı kartlar. Bulanıktan netleşen yazılar.",
+ "uygun": "bilim, astronomi, yapay zekâ, gelecek, teknoloji keşifleri",
+ "renk": {
+  "zemin": "#05060F",
+  "zemin2": "#3B1D6E",
+  "metin": "#FFFFFF",
+  "vurgu": "#7DD3FC",
+  "vurgu2": "#C084FC",
+  "soluk": "#9AA3C7",
+  "kart": "#0E1024",
+  "kart_metin": "#FFFFFF",
+  "golge": "#000000",
+  "cizgi": "#FFFFFF"
+ },
+ "font": {
+  "baslik": [
+   "unbounded/Unbounded-VF.ttf",
+   700
+  ],
+  "govde": [
+   "manrope/Manrope-VF.ttf",
+   600
+  ],
+  "altyazi": [
+   "manrope/Manrope-VF.ttf",
+   800
+  ],
+  "rakam": [
+   "unbounded/Unbounded-VF.ttf",
+   700
+  ]
+ },
+ "buyuk_harf": true,
+ "zemin": "yildizli",
+ "kart": "isikli",
+ "parilti": true,
+ "giris": "bulanik",
+ "altyazi": {
+  "boyut": 64,
+  "renk": "#FFFFFF",
+  "kontur": "#05060F",
+  "kontur_kalinlik": 7,
+  "vurgu_modu": "cerceve",
+  "vurgu_renk": "#7DD3FC",
+  "kutu_metin": "#05060F",
+  "pasif": "#7880A8"
+ },
+ "muzik": "ambient"
+}

@@ -1,0 +1,59 @@
+{
+ "ad": "Şehir ışıkları",
+ "ad_en": "City Lights",
+ "takma": [
+  "bokeh",
+  "gece",
+  "night",
+  "şehir",
+  "city"
+ ],
+ "aciklama": "Gece şehrinin bulanık renkli ışıkları, koyu zemin, ışıklı kartlar, büyüyen altyazı.",
+ "uygun": "gece hayatı, restoran, etkinlik, moda, müzik, şehir rehberi",
+ "renk": {
+  "zemin": "#0B0A14",
+  "zemin2": "#F59E0B",
+  "metin": "#FFFFFF",
+  "vurgu": "#F472B6",
+  "vurgu2": "#60A5FA",
+  "soluk": "#B4AFC9",
+  "kart": "#16131F",
+  "kart_metin": "#FFFFFF",
+  "golge": "#000000",
+  "cizgi": "#FFFFFF"
+ },
+ "font": {
+  "baslik": [
+   "poppins/Poppins-ExtraBold.ttf",
+   null
+  ],
+  "govde": [
+   "poppins/Poppins-SemiBold.ttf",
+   null
+  ],
+  "altyazi": [
+   "poppins/Poppins-ExtraBold.ttf",
+   null
+  ],
+  "rakam": [
+   "poppins/Poppins-ExtraBold.ttf",
+   null
+  ]
+ },
+ "buyuk_harf": false,
+ "zemin": "bokeh",
+ "kart": "isikli",
+ "parilti": false,
+ "giris": "buyu",
+ "altyazi": {
+  "boyut": 66,
+  "renk": "#FFFFFF",
+  "kontur": "#0B0A14",
+  "kontur_kalinlik": 7,
+  "vurgu_modu": "buyut",
+  "vurgu_renk": "#F472B6",
+  "kutu_metin": "#FFFFFF",
+  "pasif": "#8F89A8"
+ },
+ "muzik": "elektronik"
+}

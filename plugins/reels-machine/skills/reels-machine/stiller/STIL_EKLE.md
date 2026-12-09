@@ -37,13 +37,13 @@ Bir stil tek bir JSON dosyasıdır. Aranma sırası: proje klasöründeki `still
 
 | Alan | Seçenekler |
 |---|---|
-| `zemin` | `duz`, `gradyan` (zemin → zemin2), `isik` (köşelerde renkli ışık), `noktalar`, `kagit` (doku + üst çizgi), `film` (gren + kenar karartma), `karatahta` (tebeşir izleri + ahşap çerçeve; çerçeve rengi zemin2), `halftone` (ışınlar + noktalı baskı), `gunbatimi` (gökyüzü, çizgili güneş, `cizgi` renginde ızgara), `defter` (çizgili sayfa + kırmızı kenar), `aurora` (vurgu/vurgu2/zemin2 renginde ışık bulutları), `piksel` (ızgara + renkli pikseller), `luks` (ortadan ışık + `cizgi` renginde çift çerçeve), `cizgili` (geçiş + çapraz çizgi) |
-| `kart` | `cizgi`, `brutal` (kalın çerçeve + keskin renkli gölge), `yumusak`, `cam`, `cerceve`, `tebesir` (el çizimi kenar), `yapiskan` (yapışkan not + bant), `piksel` (basamaklı köşe + keskin gölge), `bant` (haber alt bandı: solda vurgu şeridi) |
-| `giris` | `pop` (büyüyerek), `kay` (aşağıdan kayarak) |
-| `altyazi.vurgu_modu` | `renk`, `kutu` (kelimenin arkasında renkli kutu), `alt` (alt çizgi) |
+| `zemin` | `duz`, `gradyan` (zemin → zemin2), `isik` (köşelerde renkli ışık), `noktalar`, `kagit` (doku + üst çizgi), `film` (gren + kenar karartma), `karatahta` (tebeşir izleri + ahşap çerçeve; çerçeve rengi zemin2), `halftone` (ışınlar + noktalı baskı), `gunbatimi` (gökyüzü, çizgili güneş, `cizgi` renginde ızgara), `defter` (çizgili sayfa + kırmızı kenar), `aurora` (vurgu/vurgu2/zemin2 renginde ışık bulutları), `piksel` (ızgara + renkli pikseller), `luks` (ortadan ışık + `cizgi` renginde çift çerçeve), `cizgili` (geçiş + çapraz çizgi), `yildizli` (yıldızlar + zemin2 bulutsu), `dalga` (altta katmanlı dalgalar), `izgara` (`cizgi` renginde kareli kâğıt), `bokeh` (bulanık renkli ışıklar), `konfeti` (kenarlarda renkli konfeti), `geometrik` (açık-koyu üçgen deseni) — toplam 20 |
+| `kart` | `cizgi`, `brutal` (kalın çerçeve + keskin renkli gölge), `yumusak`, `cam`, `cerceve`, `tebesir` (el çizimi kenar), `yapiskan` (yapışkan not + bant), `piksel` (basamaklı köşe + keskin gölge), `bant` (haber alt bandı: solda vurgu şeridi), `isikli` (neon ışıklı kenar) — toplam 10 |
+| `giris` | `pop`, `kay`, `dus`, `sol`, `sag`, `buyu`, `kucul`, `don`, `silme`, `bulanik` (açıklamalar: `reels.py secenekler`) |
+| `altyazi.vurgu_modu` | `renk`, `kutu`, `alt`, `buyut`, `zipla`, `golge`, `cerceve`, `tek` (tek kelime büyük), `bant`, `fosfor` |
 | `font` | `fonts/` altındaki dosya yolu + değişken yazı tiplerinde ağırlık (100–900); sabit yazı tiplerinde `null` |
 | `buyuk_harf` | Başlık ve rakamları Türkçe kurallarla büyük harfe çevirir. Yalnızca büyük harfli yazı tiplerinde (Bebas Neue gibi) **zorunlu**. |
-| `muzik` | `lofi`, `enerjik`, `gerilim`, `yok` (ayar.json'da `"muzik": "stil"` olunca kullanılır) |
+| `muzik` | `lofi`, `enerjik`, `gerilim`, `duygusal`, `kurumsal`, `eglenceli`, `ambient`, `hiphop`, `elektronik`, `sinematik`, `yok` (ayar.json'da `"muzik": "stil"` olunca kullanılır) |
 
 ## Yeni yazı tipi eklerken
 1. Yazı tipini lisansıyla (OFL/Apache) `fonts/<aile>/` altına koy.
@@ -56,3 +56,5 @@ Bir stil tek bir JSON dosyasıdır. Aranma sırası: proje klasöründeki `still
 
 ## Bu açık sürümde olmayanlar
 Markalara ait imza stiller ve maskot karakterler bu depoda yoktur. Kendi markan için stil üretip kendi kopyanda tutabilirsin.
+
+Ayrıca isteğe bağlı: `ad_en` (İngilizce ad) ve `takma` (stilin başka adlarla da bulunması için liste). Yeni stil kendiliğinden 20 maddelik kalite kontrolünden geçer; renkler zemin üzerinde 3:1 kontrastın altına düşerse `qc` uyarır.
