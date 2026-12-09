@@ -9,7 +9,7 @@
     {
       "name": "reels-machine",
       "source": "./plugins/reels-machine",
-      "description": "Konudan, kendi ElevenLabs hesabınla seslendirilmiş, altyazılı ve müzikli Türkçe Reels/TikTok/Shorts videosu üretir. 20 stil, 25 sahne türü, 10'ar animasyon, altyazı modu, müzik ve grafik."
+      "description": "Konudan seslendirilmiş Türkçe Reels/TikTok/Shorts videosu üretir ya da kendi konuşma videona kelime kelime altyazı ekleyip boşlukları keser. 20 stil, 25 sahne türü, 10'ar animasyon, altyazı modu, müzik ve grafik."
     }
   ]
 }

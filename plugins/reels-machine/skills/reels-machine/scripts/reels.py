@@ -596,6 +596,57 @@ def secenekler(a):
     return 0
 
 
+def altyazi_ekle(a):
+    """Kendi videona kelime kelime altyazı + sessizlik kesme."""
+    from motor import kendi
+    from motor.ortak import medya_bilgi
+    from motor.stil import Stil
+    video = os.path.abspath(a.video)
+    if not os.path.exists(video):
+        raise SystemExit(f"Video yok: {video}")
+    stt = a.stt
+    if not stt:
+        sure = float(medya_bilgi(video)["format"]["duration"])
+        anahtar, _ = el.anahtar_bul(os.path.dirname(video))
+        if not anahtar:
+            raise SystemExit(
+                "Kelime zamanları gerekli. Üç yol var:\n"
+                "  1) ElevenLabs bağlayıcısıyla videoyu yazıya çevir, kelime listesini JSON olarak kaydet: --stt dosya.json\n"
+                "  2) Elindeki altyazı dosyasını ver (CapCut, YouTube, Premiere): --stt altyazi.srt\n"
+                "  3) Terminalde ELEVENLABS_API_KEY ayarlıysa: --yaziya-cevir --onay")
+        if not a.yaziya_cevir:
+            raise SystemExit(f"Kelime zamanı yok. Anahtar bulundu; {sure:.0f} sn'lik konuşmayı yazıya çevirmek "
+                             "ElevenLabs kredisi harcar. Onaylıyorsan: --yaziya-cevir --onay")
+        if not a.onay:
+            print(f"Yazıya çevrilecek: {sure:.0f} sn ({sure / 60:.1f} dk). Ücret dakika başına; "
+                  "planındaki fiyata ElevenLabs panelinden bak. Onaylıyorsan aynı komuta --onay ekle.")
+            return 0
+        with tempfile.TemporaryDirectory() as tmp:
+            ses = os.path.join(tmp, "ses.mp3")
+            import subprocess
+            subprocess.run([ffmpeg_yolu(), "-y", "-loglevel", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000",
+                            "-b:a", "64k", ses], check=True)
+            veri = el.yaziya_cevir(anahtar, ses, a.dil)
+        stt = os.path.splitext(video)[0] + "_stt.json"
+        json.dump(veri, open(stt, "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"Döküm kaydedildi: {stt}")
+    stil = Stil(_stil_dogrula(a.stil or "neon"))
+    cikti = os.path.abspath(a.cikti or os.path.splitext(video)[0] + "_altyazili.mp4")
+    if a.altyazi_modu:
+        from motor.altyazi import MODLAR
+        if a.altyazi_modu not in MODLAR:
+            raise SystemExit(f"Bilinmeyen altyazı modu. Seçenekler: {', '.join(MODLAR)}")
+    sonuc = kendi.isle(video, stt, cikti, stil, mod=a.altyazi_modu, kes=not a.kesme, esik=a.esik,
+                       dolgu_kes=a.dolgu, baslik=a.baslik, ruh=a.muzik or "yok", muzik_seviye=a.muzik_seviye,
+                       temizle=a.temizle)
+    print(f"Video: {cikti}\n  süre {sonuc['sure_once']:.1f} → {sonuc['sure_sonra']:.1f} sn "
+          f"({sonuc['kesilen']:.1f} sn boşluk kesildi, {sonuc['parca']} parça) · {sonuc['kelime']} kelime · "
+          f"görüntü: {sonuc['doldurma']}")
+    if sonuc["kesinlik"] == "yaklasik":
+        print("  Not: SRT/VTT satır bazında zaman verir; kelime vurgusu yaklaşık. Tam senkron için konuşmadan yazıya JSON'u kullan.")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="reels-machine")
     alt = p.add_subparsers(dest="komut", required=True)
@@ -672,11 +723,27 @@ def main():
     s.add_argument("--stil")
     s = alt.add_parser("secenekler", help="animasyon, altyazı modu, müzik, logo yeri, grafik seçenekleri")
     s.add_argument("--muzik-dinle", dest="muzik_dinle")
+    s = alt.add_parser("altyazi-ekle", help="kendi videona kelime kelime altyazı + sessizlik kesme")
+    s.add_argument("video")
+    s.add_argument("--stt", help="kelime zamanları: ElevenLabs Scribe JSON ya da .srt/.vtt")
+    s.add_argument("--cikti")
+    s.add_argument("--stil")
+    s.add_argument("--altyazi-modu", dest="altyazi_modu")
+    s.add_argument("--baslik", help="ilk 3 saniyede üstte görünen kanca yazısı")
+    s.add_argument("--kesme", action="store_true", help="sessizlikleri kesme")
+    s.add_argument("--esik", type=float, default=.45, help="bu süreden (sn) uzun boşluklar kesilir")
+    s.add_argument("--dolgu", action="store_true", help="'ıı, eee, şey' gibi dolgu seslerini de kes")
+    s.add_argument("--muzik", help="alt müzik (ör. lofi); varsayılan yok")
+    s.add_argument("--muzik-seviye", dest="muzik_seviye", type=float, default=.35)
+    s.add_argument("--temizle", action="store_true", help="uğultu ve hışırtı azaltma")
+    s.add_argument("--yaziya-cevir", dest="yaziya_cevir", action="store_true")
+    s.add_argument("--onay", action="store_true")
+    s.add_argument("--dil", default="tr")
     a = p.parse_args()
     f = {"kontrol": kontrol, "stiller": stiller, "marka": marka, "seri-olustur": seri_olustur, "seriler": seriler,
          "seri-yeni": seri_yeni, "toplu-seslendir": toplu_seslendir, "toplu": toplu, "sesler": sesler, "yeni": yeni, "tahmini": tahmini,
          "seslendir": seslendir, "ses-al": ses_al, "onizle": onizle, "uret": uret, "kapak": kapak, "qc": qc,
-         "ornek": ornek, "sahneler": sahneler, "secenekler": secenekler}[a.komut]
+         "ornek": ornek, "sahneler": sahneler, "secenekler": secenekler, "altyazi-ekle": altyazi_ekle}[a.komut]
     sys.exit(f(a))
 
 
